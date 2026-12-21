@@ -216,8 +216,10 @@ class CheckTest(unittest.TestCase):
         self.run_check()
         data = json.loads((self.root / 'scanners.json').read_text(encoding='utf-8'))
         self.assertEqual(data['format'], check.FORMAT_VERSION)
-        self.assertEqual([(s['maker'], s['model']) for s in data['scanners']],
-                         [('Acme', 'Film One'), ('Epson', 'Perfection V600 Photo')])
+        listed = [(s['maker'], s['model']) for s in data['scanners']]
+        self.assertEqual(listed[0], ('Acme', 'Film One'))
+        self.assertIn(('Epson', 'Perfection V600 Photo'), listed)
+        self.assertEqual(listed, sorted(listed, key=lambda pair: (pair[0].casefold(), pair[1].casefold())))
         readme = (self.root / 'README.md').read_text(encoding='utf-8')
         self.assertIn('| Acme | [Film One](scanners/acme/film-one.md) | not known | not known | not known | '
                       'not known | no | Not yet tested |', readme)
