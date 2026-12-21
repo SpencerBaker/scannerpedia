@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "scanners": [
+    {
+      "display_name": "Epson Perfection V600",
+      "file": "scanners/epson/perfection-v600-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "film_area": {
+        "height_in": 9.54,
+        "width_in": 2.7
+      },
+      "infrared": true,
+      "key": "v600",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "colour_matrix": [
+          1.4431,
+          -0.4193,
+          -0.0238,
+          -0.0915,
+          1.1507,
+          -0.0592,
+          -0.0226,
+          -0.1978,
+          1.2204
+        ],
+        "infrared": {
+          "available": true,
+          "check_first": false,
+          "resolutions": [
+            800,
+            1600,
+            3200
+          ],
+          "through": "Timeline Negative Scanner's own infrared pass"
+        },
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "link": "https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011",
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          },
+          {
+            "infrared": false,
+            "link": "https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011",
+            "name": "Epson Scan 2",
+            "note": "Epson's own scanning program. It also lets the Mac reach the scanner.",
+            "version": "6.7.84"
+          }
+        ],
+        "negative_balance": {
+          "limit": [
+            1.2,
+            1.0,
+            1.5
+          ],
+          "prior": [
+            0.78,
+            1.0,
+            1.12
+          ]
+        },
+        "our_driver": false,
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-11-25",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "works",
+            "source": "the maintainers' own scanner",
+            "system": "macOS 26.4, Apple silicon",
+            "through": "Timeline Negative Scanner 0.16.0",
+            "what": "film previews, and 16-bit film scans of 35 mm at 3,200 DPI"
+          },
+          {
+            "date": "2026-11-27",
+            "result": "works",
+            "source": "the maintainers' own scanner",
+            "system": "macOS 26.4, Apple silicon",
+            "through": "Timeline Negative Scanner 0.20.1",
+            "what": "film scans with infrared dust removal"
+          },
+          {
+            "date": "2026-12-21",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "partly",
+            "source": "the maintainers' own scanner",
+            "system": "macOS 27.2.1, Apple silicon",
+            "through": "Timeline Negative Scanner 0.20.21 (its Image Capture connector)",
+            "what": "the scanner and its film unit are listed; two very small 8-bit test scans of the film unit came back empty"
+          }
+        ]
+      },
+      "maker": "Epson",
+      "model": "Perfection V600 Photo",
+      "name_tokens": [
+        "V600",
+        "GT-X820"
+      ],
+      "optical_dpi": 6400,
+      "other_names": [
+        "GT-X820"
+      ],
+      "sources": [
+        "Epson's product page: https://epson.com/For-Home/Scanners/Photo/Epson-Perfection-V600-Photo/p/B11B198011",
+        "Epson's support page and downloads: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011",
+        "Epson's guide to Digital ICE on the V600: https://support2.epson.net/manuals/english/scanner/perfectionv600p/guide/html/projs_3.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table",
+        "The maintainers' own scanner, on a Mac and on Windows"
+      ],
+      "usb_ids": [
+        "04b8:013a"
+      ],
+      "windows": {
+        "colour_matrix": [
+          1.4431,
+          -0.4193,
+          -0.0238,
+          -0.0915,
+          1.1507,
+          -0.0592,
+          -0.0226,
+          -0.1978,
+          1.2204
+        ],
+        "infrared": {
+          "available": true,
+          "check_first": false,
+          "confirmed_driver_versions": [
+            "3.9"
+          ],
+          "max_capture_megapixels": 60,
+          "through": "Digital ICE in Epson Scan"
+        },
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "link": "https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011",
+            "name": "Epson Scan",
+            "version": "3.9.3.3"
+          },
+          {
+            "infrared": false,
+            "link": "https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011",
+            "name": "Epson Scan 2",
+            "note": "Epson says its Epson Scan 2 driver for the V600 has no Digital ICE."
+          }
+        ],
+        "negative_balance": {
+          "limit": [
+            1.2,
+            1.0,
+            1.5
+          ],
+          "prior": [
+            0.78,
+            1.0,
+            1.12
+          ]
+        },
+        "our_driver": false,
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-11-25",
+            "driver": "Epson Scan 3.9.3.3",
+            "result": "works",
+            "source": "the maintainers' own scanner",
+            "system": "Windows",
+            "through": "Timeline Negative Scanner 0.15.0",
+            "what": "film previews, film scans with and without Digital ICE, and a one-time Digital ICE check"
+          },
+          {
+            "date": "2026-12-11",
+            "result": "works",
+            "source": "the maintainers' own scanner",
+            "system": "Windows",
+            "through": "Timeline Negative Scanner 0.20.21 (run from its source code)",
+            "what": "a 3,200 DPI film scan in two parts"
+          }
+        ],
+        "timeouts": {
+          "cancel_seconds": 180
+        }
+      }
+    }
+  ]
+}
