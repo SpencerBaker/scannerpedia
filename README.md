@@ -4,7 +4,9 @@ A free, open list of scanners, and how to run each one on a Mac and on Windows. 
 which software to install, how to scan prints and film, and what goes wrong. The same facts sit in one file,
 `scanners.json`, so programs can use them too.
 
-It starts with the Epson Perfection V600 Photo. More scanners are added by the people who own them.
+It starts with 47 Epson scanners. One of them, the Perfection V600 Photo, has been tested by the maintainers.
+The others are written from Epson's own documents and are marked "Not yet tested". More scanners are added by
+the people who own them.
 
 ## Scanners
 
