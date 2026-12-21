@@ -24,16 +24,13 @@ mac:
       link: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011
       infrared: no
       note: Epson's own scanning program. It also lets the Mac reach the scanner.
+  connector: drivers/connectors/mac/ica_bridge.m
   our_driver: no
   max_dpi: 6400
   infrared:
     available: yes
     through: Timeline Negative Scanner's own infrared pass
     check_first: no
-    resolutions: [800, 1600, 3200]
-  # Epson's "Positive" colour matrix, which its Mac driver applies to film scans.
-  colour_matrix: [1.4431, -0.4193, -0.0238, -0.0915, 1.1507, -0.0592, -0.0226, -0.1978, 1.2204]
-  negative_balance: {prior: [0.78, 1.0, 1.12], limit: [1.2, 1.0, 1.5]}
   tested:
     - result: works
       what: film previews, and 16-bit film scans of 35 mm at 3,200 DPI
@@ -48,9 +45,16 @@ mac:
       system: macOS 26.4, Apple silicon
       date: 2026-11-27
       source: the maintainers' own scanner
-    - result: partly
-      what: the scanner and its film unit are listed; two very small 8-bit test scans of the film unit came back empty
-      through: Timeline Negative Scanner 0.20.21 (its Image Capture connector)
+    - result: works
+      what: flatbed scans at 300 DPI, 8 and 16 bits per channel
+      through: Scannerpedia's Mac connector 3
+      driver: ICA Scanner Driver 5.8.23
+      system: macOS 27.2.1, Apple silicon
+      date: 2026-12-21
+      source: the maintainers' own scanner
+    - result: fails
+      what: every film scan stops about 6 seconds in with no picture (Image Capture error -9933), at every setting tried
+      through: Scannerpedia's Mac connector, versions 2 and 3
       driver: ICA Scanner Driver 5.8.23
       system: macOS 27.2.1, Apple silicon
       date: 2026-12-21
@@ -76,9 +80,6 @@ windows:
     check_first: no
     confirmed_driver_versions: ["3.9"]
     max_capture_megapixels: 60
-  # The same matrix as on a Mac: Epson Scan delivers film through it too.
-  colour_matrix: [1.4431, -0.4193, -0.0238, -0.0915, 1.1507, -0.0592, -0.0226, -0.1978, 1.2204]
-  negative_balance: {prior: [0.78, 1.0, 1.12], limit: [1.2, 1.0, 1.5]}
   tested:
     - result: works
       what: film previews, film scans with and without Digital ICE, and a one-time Digital ICE check
@@ -161,9 +162,13 @@ software holds every time it is used, so there is no driver of ours for it.
 - **Mac: the film unit is sometimes missing right after a scan.** Epson's Mac driver sometimes opens without its
   film unit just after a scan. Opening the scanner again brings it back; Timeline Negative Scanner does this by
   itself, which can add up to ten seconds.
-- **Mac, macOS 27.2.1:** on 2026-12-21 the scanner and its film unit were listed, but two very small 8-bit test
-  scans of the film unit (50 DPI) came back empty. The cause is not known yet. Full-size film scans were not
-  tried that day.
+- **Mac, macOS 27: film scans stop with no picture.** On 2026-12-21, on macOS 27.2.1 with Epson's ICA Scanner
+  Driver 5.8.23, every film scan through Image Capture stopped about 6 seconds in and gave no picture (error
+  -9933), at every resolution and setting tried. Scans of prints on the glass worked. Film scans on the same
+  scanner and Mac worked on macOS 26.4 on 2026-12-03. The cause is not known yet: it is either macOS 27 with
+  Epson's driver, or this scanner's film unit. What you can try: make a film preview in Epson Scan 2 (if that
+  works, the scanner is fine); check that the lid's cable is plugged into the back of the scanner and that the
+  white backing is out of the lid; switch the scanner off and on.
 - **Windows: stopping a scan with Digital ICE is slow.** Early in a Digital ICE pass Epson's driver does not
   answer, so Cancel can take a minute or more. Wait for it. Forcing the scan to stop once left the scanner
   needing to be switched off and on again.

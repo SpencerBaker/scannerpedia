@@ -17,25 +17,10 @@
       "key": "v600",
       "kind": "flatbed with a film unit",
       "mac": {
-        "colour_matrix": [
-          1.4431,
-          -0.4193,
-          -0.0238,
-          -0.0915,
-          1.1507,
-          -0.0592,
-          -0.0226,
-          -0.1978,
-          1.2204
-        ],
+        "connector": "drivers/connectors/mac/ica_bridge.m",
         "infrared": {
           "available": true,
           "check_first": false,
-          "resolutions": [
-            800,
-            1600,
-            3200
-          ],
           "through": "Timeline Negative Scanner's own infrared pass"
         },
         "interface": "Image Capture",
@@ -55,18 +40,6 @@
             "version": "6.7.84"
           }
         ],
-        "negative_balance": {
-          "limit": [
-            1.2,
-            1.0,
-            1.5
-          ],
-          "prior": [
-            0.78,
-            1.0,
-            1.12
-          ]
-        },
         "our_driver": false,
         "route": "maker's driver",
         "tested": [
@@ -90,11 +63,20 @@
           {
             "date": "2026-12-21",
             "driver": "ICA Scanner Driver 5.8.23",
-            "result": "partly",
+            "result": "works",
             "source": "the maintainers' own scanner",
             "system": "macOS 27.2.1, Apple silicon",
-            "through": "Timeline Negative Scanner 0.20.21 (its Image Capture connector)",
-            "what": "the scanner and its film unit are listed; two very small 8-bit test scans of the film unit came back empty"
+            "through": "Scannerpedia's Mac connector 3",
+            "what": "flatbed scans at 300 DPI, 8 and 16 bits per channel"
+          },
+          {
+            "date": "2026-12-21",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "fails",
+            "source": "the maintainers' own scanner",
+            "system": "macOS 27.2.1, Apple silicon",
+            "through": "Scannerpedia's Mac connector, versions 2 and 3",
+            "what": "every film scan stops about 6 seconds in with no picture (Image Capture error -9933), at every setting tried"
           }
         ]
       },
@@ -120,17 +102,6 @@
         "04b8:013a"
       ],
       "windows": {
-        "colour_matrix": [
-          1.4431,
-          -0.4193,
-          -0.0238,
-          -0.0915,
-          1.1507,
-          -0.0592,
-          -0.0226,
-          -0.1978,
-          1.2204
-        ],
         "infrared": {
           "available": true,
           "check_first": false,
@@ -156,18 +127,6 @@
             "note": "Epson says its Epson Scan 2 driver for the V600 has no Digital ICE."
           }
         ],
-        "negative_balance": {
-          "limit": [
-            1.2,
-            1.0,
-            1.5
-          ],
-          "prior": [
-            0.78,
-            1.0,
-            1.12
-          ]
-        },
         "our_driver": false,
         "route": "maker's driver",
         "tested": [

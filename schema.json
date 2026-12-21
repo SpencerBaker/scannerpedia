@@ -144,30 +144,7 @@
             "check_first": {"description": "A program should run a one-time check before its first scan with infrared, because nobody has tested it on this model.", "type": "boolean"},
             "confirmed_driver_versions": {"description": "Driver versions (or the start of them, such as \"3.9\") on which infrared dust removal was seen to work. Put each in quotes.", "type": "array", "maxItems": 10, "uniqueItems": true, "items": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+){0,3}$"}},
             "max_capture_megapixels": {"description": "Larger scans with infrared were seen to clean less.", "type": "number", "minimum": 1, "maximum": 1000},
-            "resolutions": {"description": "Resolutions with an infrared pass known to work.", "type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/dpi"}},
-            "expected_resolutions": {"description": "Resolutions the maker's files suggest have an infrared pass, not yet tested.", "type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/dpi"}},
-            "resolution_cap": {"description": "The only resolutions a program may use with infrared, even after a passed check.", "type": "array", "maxItems": 20, "uniqueItems": true, "items": {"$ref": "#/$defs/dpi"}},
-            "key": {"description": "A short id for this infrared profile, when several models share one.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,31}$"},
-            "name": {"description": "The name this infrared profile is shown under, when it differs from the model's.", "type": "string", "minLength": 1, "maxLength": 80},
-            "interpreter": {"description": "The id of the maker's host library (interpreter) the scanner needs, as the maker's driver names it.", "type": "string", "pattern": "^[0-9A-Za-z]{1,8}$"},
-            "firmware": {"description": "The firmware file name the maker's software holds for it.", "type": "string", "maxLength": 40, "pattern": "^[0-9A-Za-z._-]+$"},
-            "identity": {"description": "Model names the scanner reports about itself.", "type": "array", "maxItems": 10, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 40}},
-            "direct": {"description": "The scanner understands the maker's commands itself, with no host library.", "type": "boolean"},
-            "rows_per_block_min": {"description": "The fewest image rows to ask for in one block.", "type": "integer", "minimum": 1, "maximum": 256},
             "notes": {"description": "Facts still to be confirmed, each with its source.", "type": "array", "maxItems": 10, "items": {"type": "string", "minLength": 1, "maxLength": 200}}
-          }
-        },
-        "colour_matrix": {
-          "description": "The 3 by 3 colour matrix the maker's driver applies to film scans on this system, row by row (red, green, blue out).",
-          "type": "array", "minItems": 9, "maxItems": 9,
-          "items": {"type": "number", "minimum": -4, "maximum": 4}
-        },
-        "negative_balance": {
-          "description": "How much red and blue density a colour negative shows per unit of green in this scanner's scans (prior), and how far a frame may differ from it (limit, as a factor). Measured, for programs that develop negatives.",
-          "type": "object", "additionalProperties": false, "required": ["prior", "limit"],
-          "properties": {
-            "prior": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 0.1, "maximum": 5}},
-            "limit": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number", "minimum": 1, "maximum": 5}}
           }
         },
         "message": {

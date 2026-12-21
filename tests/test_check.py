@@ -27,6 +27,10 @@ class CheckTest(unittest.TestCase):
         for name in ('schema.json', 'README.md', 'scanners.json', 'TEMPLATE.md'):
             shutil.copy2(REPO / name, self.root / name)
         shutil.copytree(REPO / 'scanners', self.root / 'scanners')
+        # The connector files the pages name (a page's connector path must exist).
+        bridge = self.root / 'drivers/connectors/mac/ica_bridge.m'
+        bridge.parent.mkdir(parents=True)
+        shutil.copy2(REPO / 'drivers/connectors/mac/ica_bridge.m', bridge)
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -100,6 +104,14 @@ class CheckTest(unittest.TestCase):
         self.edit(V600, 'source: the maintainers\' own scanner', 'source: the maintainers\' own scanner\n      tester: X')
         self.assert_refused(V600, 'mac > tested > 0', '"tester" is not a field')
 
+    def test_app_tuning_fields_are_not_scanner_facts(self):
+        self.edit(V600, '    check_first: no\n  tested', '    check_first: no\n    resolutions: [800]\n  tested')
+        self.assert_refused(V600, 'mac > infrared', '"resolutions" is not a field')
+        self.edit(V600, '    resolutions: [800]\n', '')
+        self.edit(V600, '  our_driver: no\n  max_dpi: 6400\n  infrared:', '  our_driver: no\n  max_dpi: 6400\n'
+                  '  colour_matrix: [1, 0, 0, 0, 1, 0, 0, 0, 1]\n  infrared:')
+        self.assert_refused(V600, '"colour_matrix" is not a field')
+
     def test_a_missing_required_field_is_refused(self):
         self.edit(V600, 'kind: flatbed with a film unit\n', '')
         self.assert_refused(V600, 'required field "kind" is missing')
@@ -120,18 +132,13 @@ class CheckTest(unittest.TestCase):
         self.assert_refused(V600, 'mac > needs > 0 > link', 'must be a link that starts with https://')
 
     def test_a_missing_referenced_path_is_refused(self):
-        self.edit(V600, '  our_driver: no\n  max_dpi: 6400\n  infrared:\n    available: yes\n    through: Timeline',
-                  '  connector: drivers/connectors/mac/missing_bridge.m\n  our_driver: no\n  max_dpi: 6400\n'
-                  '  infrared:\n    available: yes\n    through: Timeline')
+        self.edit(V600, 'connector: drivers/connectors/mac/ica_bridge.m', 'connector: drivers/connectors/mac/missing_bridge.m')
         self.assert_refused(V600, 'mac > connector', 'drivers/connectors/mac/missing_bridge.m does not exist')
 
     def test_a_referenced_path_that_exists_passes(self):
         bridge = self.root / 'drivers/connectors/mac/present_bridge.m'
-        bridge.parent.mkdir(parents=True)
         bridge.write_text('// placeholder\n', encoding='utf-8')
-        self.edit(V600, '  our_driver: no\n  max_dpi: 6400\n  infrared:\n    available: yes\n    through: Timeline',
-                  '  connector: drivers/connectors/mac/present_bridge.m\n  our_driver: no\n  max_dpi: 6400\n'
-                  '  infrared:\n    available: yes\n    through: Timeline')
+        self.edit(V600, 'connector: drivers/connectors/mac/ica_bridge.m', 'connector: drivers/connectors/mac/present_bridge.m')
         code, output = self.run_check()
         self.assertEqual(code, 0, output)
         self.assertIn('"connector": "drivers/connectors/mac/present_bridge.m"',
