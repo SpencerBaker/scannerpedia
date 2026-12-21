@@ -31,7 +31,7 @@ windows:
       what: scans through Canon's WIA driver, at no more than 600 DPI
       through: FrontBack Scanner for Windows (version not known)
       system: Windows (version not known)
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
 sources:
   - "Canon's specifications in its online manual: https://ij.manual.canon/ij/webmanual/ScanUtility/All/LiDE%20400/1.0/EN/SU/su-020.html"

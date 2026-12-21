@@ -14,7 +14,7 @@ the people who own them.
 <!-- scanners:start -->
 | Maker | Model | Mac | Windows | Film | Infrared | Our driver | Tested |
 |---|---|---|---|---|---|---|---|
-| Canon | [CanoScan LiDE 400](scanners/canon/canoscan-lide-400.md) | built into the system (Image Capture) | maker's driver (TWAIN), ScanGear | no | no | no | yes, Windows |
+| Canon | [CanoScan LiDE 400](scanners/canon/canoscan-lide-400.md) | built into the system (Image Capture) | maker's driver (TWAIN), ScanGear | no | no | no | partly, Windows |
 | Canon | [PIXMA TS3355](scanners/canon/pixma-ts3355.md) | built into the system (Image Capture) | maker's driver (TWAIN), MP Drivers | no | not known | no | Not yet tested |
 | Epson | [Expression 10000XL](scanners/epson/expression-10000xl.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
 | Epson | [Expression 11000XL](scanners/epson/expression-11000xl.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
@@ -43,7 +43,7 @@ the people who own them.
 | Epson | [Perfection 3490](scanners/epson/perfection-3490.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
 | Epson | [Perfection 3590](scanners/epson/perfection-3590.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
 | Epson | [Perfection 4180](scanners/epson/perfection-4180.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120 | no | no | Not yet tested |
-| Epson | [Perfection 4490 Photo](scanners/epson/perfection-4490-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | Not yet tested |
+| Epson | [Perfection 4490 Photo](scanners/epson/perfection-4490-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | fails, Windows |
 | Epson | [Perfection 4870](scanners/epson/perfection-4870.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
 | Epson | [Perfection 4990](scanners/epson/perfection-4990.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | yes, Windows |
 | Epson | [Perfection V10](scanners/epson/perfection-v10.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | no | no | no | Not yet tested |
@@ -126,8 +126,10 @@ The rules for every contribution:
 ## What "tested" means
 
 A scanner is "tested" when someone ran it on a Mac or on Windows and wrote down what they tried, through which
-program and version, on which system and when. Each of those is a `tested` line on its page. A page with no
-`tested` line reads "Not yet tested": its facts come from the maker and other sources, not from a scan.
+program and version, on which system and when. Each of those is a `tested` line on its page, saying it
+works, partly works or fails. In the table, "yes" means something worked, "partly" means nothing fully worked but
+something partly did, and "fails" means every test failed. A page with no `tested` line reads "Not yet tested": its
+facts come from the maker and other sources, not from a scan.
 
 Today only the Epson Perfection V600 Photo is tested by the maintainers.
 

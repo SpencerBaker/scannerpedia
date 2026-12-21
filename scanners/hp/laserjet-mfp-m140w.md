@@ -26,20 +26,20 @@ windows:
       what: scans over Wi-Fi through Windows' WSD Scan Device driver, at 75, 150 and 300 DPI only
       through: FrontBack Scanner for Windows
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: fails
       what: scans over USB through HP's drivers (WIA and TWAIN), which reported the scanner offline
       through: FrontBack Scanner for Windows
       driver: HP's full software (version not known)
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: works
       what: 600 DPI colour scans through Windows' own eSCL driver, after the printer was removed and added again
       through: FrontBack Scanner for Windows
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
 sources:
   - "HP's specifications: https://hp.com/ie-en/products/printers/product-details/product-specifications/34443704"

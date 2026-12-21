@@ -34,28 +34,28 @@ windows:
       through: Timeline Negative Scanner, a version before 0.20.20
       driver: Epson Scan 3.04
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: works
       what: film previews, and the one-time Digital ICE check
       through: Timeline Negative Scanner 0.20.20
       driver: Epson Scan 3.04
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: partly
       what: a plain 2,400 DPI film scan in two parts; the second part would not start
       through: Timeline Negative Scanner 0.20.20
       driver: Epson Scan 3.04
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: partly
       what: film scans with Digital ICE; the photographs came out poor, for a reason not yet known
       through: Timeline Negative Scanner 0.20.20
       driver: Epson Scan 3.04
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
 sources:
   - "Epson's guide, specifications: https://support2.epson.net/manuals/english/scanner/perfection4990/ref_g/SPECS_2.HTM"

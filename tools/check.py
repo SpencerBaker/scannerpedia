@@ -67,6 +67,9 @@ def _plain(error) -> str:
     if v == 'minLength':
         return f'field "{field}": the text is empty.'
     if v == 'pattern':
+        path = list(error.absolute_path)
+        if path[-1:] == ['date'] and 'tested' in path:
+            return f'field "{field}": {value!r} must be a day (YYYY-MM-DD) or a month (YYYY-MM) that exists.'
         if '^https://' in rule:
             return f'field "{field}": {value!r} must be a link that starts with https://.'
         return f'field "{field}": {value!r} is not written the way this field needs (pattern {rule}).'
@@ -205,9 +208,13 @@ def _system_cell(system) -> str:
 
 
 def _tested_cell(header) -> str:
-    systems = [label for key, label in (('mac', 'Mac'), ('windows', 'Windows'))
-               if any(t.get('result') in ('works', 'partly') for t in (header.get(key) or {}).get('tested', []))]
-    return 'yes, ' + ' and '.join(systems) if systems else 'Not yet tested'
+    results = {label: {t.get('result') for t in (header.get(key) or {}).get('tested', [])}
+               for key, label in (('mac', 'Mac'), ('windows', 'Windows'))}
+    for word, wanted, counted in (('yes', 'works', {'works', 'partly'}), ('partly', 'partly', {'partly'}),
+                                  ('fails', 'fails', {'fails'})):
+        if any(wanted in found for found in results.values()):
+            return f'{word}, ' + ' and '.join(label for label, found in results.items() if found & counted)
+    return 'Not yet tested'
 
 
 def _driver_cell(header) -> str:

@@ -33,25 +33,25 @@ windows:
       what: scans
       through: Epson Scan (version not known)
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: works
       what: scans
       through: Windows Scan, Microsoft's scanning app (version not known)
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: works
       what: scans of prints
       through: FrontBack Scanner for Windows (version not known)
       system: Windows 10
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
     - result: fails
       what: Preview stops with the error "Access is denied"
       through: FrontBack Scanner for Windows (version not known)
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
 sources:
   - "Epson's specifications: https://www.epson.com.au/products/scanner/perfectionv500photo_specs.asp"

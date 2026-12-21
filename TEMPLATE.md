@@ -42,7 +42,7 @@ mac:
       through: Program name 1.0       # the program and its version
       driver: ICA Scanner Driver 0.0.0                 # the maker's software and its version
       system: macOS 26.4, Apple silicon                # the system and its version
-      date: 2026-01-31                # YYYY-MM-DD
+      date: 2026-01-31                # a full day (YYYY-MM-DD), or YYYY-MM when only the month is known
       source: contributor             # contributor, or the pull request link; never a person's name
 
 windows:

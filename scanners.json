@@ -52,7 +52,7 @@
         "route": "maker's driver",
         "tested": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "partly",
             "source": "a user's report",
             "system": "Windows (version not known)",
@@ -1521,7 +1521,7 @@
         "route": "maker's driver",
         "tested": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "Epson Scan 3.24",
             "result": "fails",
             "source": "a user's report",
@@ -1655,7 +1655,7 @@
         "route": "maker's driver",
         "tested": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "Epson Scan 3.04",
             "result": "fails",
             "source": "a user's report",
@@ -1664,7 +1664,7 @@
             "what": "film previews, each stopped by the app's Digital ICE question"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "Epson Scan 3.04",
             "result": "works",
             "source": "a user's report",
@@ -1673,7 +1673,7 @@
             "what": "film previews, and the one-time Digital ICE check"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "Epson Scan 3.04",
             "result": "partly",
             "source": "a user's report",
@@ -1682,7 +1682,7 @@
             "what": "a plain 2,400 DPI film scan in two parts; the second part would not start"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "Epson Scan 3.04",
             "result": "partly",
             "source": "a user's report",
@@ -2298,7 +2298,7 @@
         "route": "maker's driver",
         "tested": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "works",
             "source": "a user's report",
             "system": "Windows 11",
@@ -2306,7 +2306,7 @@
             "what": "scans"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "works",
             "source": "a user's report",
             "system": "Windows 11",
@@ -2314,7 +2314,7 @@
             "what": "scans"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "works",
             "source": "a user's report",
             "system": "Windows 10",
@@ -2322,7 +2322,7 @@
             "what": "scans of prints"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "fails",
             "source": "a user's report",
             "system": "Windows 11",
@@ -2856,7 +2856,7 @@
         "route": "built into the system",
         "tested": [
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "partly",
             "source": "a user's report",
             "system": "Windows 11",
@@ -2864,7 +2864,7 @@
             "what": "scans over Wi-Fi through Windows' WSD Scan Device driver, at 75, 150 and 300 DPI only"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "driver": "HP's full software (version not known)",
             "result": "fails",
             "source": "a user's report",
@@ -2873,7 +2873,7 @@
             "what": "scans over USB through HP's drivers (WIA and TWAIN), which reported the scanner offline"
           },
           {
-            "date": "2026-12-01",
+            "date": "2026-12",
             "result": "works",
             "source": "a user's report",
             "system": "Windows 11",

@@ -35,7 +35,7 @@ windows:
       through: Timeline Negative Scanner 0.20.17
       driver: Epson Scan 3.24
       system: Windows 11
-      date: 2026-12-01
+      date: 2026-12
       source: a user's report
 sources:
   - "Epson's specifications: https://www.epson.com.au/products/scanner/perfection4490photo_specs.asp"

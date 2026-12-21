@@ -156,6 +156,25 @@ class CheckTest(unittest.TestCase):
         self.edit(V600, 'date: 2026-11-25', 'date: 2026-13-25')
         self.assert_refused(V600, 'mac > tested > 0 > date')
 
+    def test_a_month_only_date_passes_unquoted_and_stays_text(self):
+        self.edit(V600, 'date: 2026-11-25', 'date: 2026-12')
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn('"date": "2026-12"', (self.root / 'scanners.json').read_text(encoding='utf-8'))
+
+    def test_a_full_day_still_passes(self):
+        self.edit(V600, 'date: 2026-11-25', 'date: 2026-12-31')
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+
+    def test_a_bad_month_is_refused(self):
+        original = (self.root / V600).read_text(encoding='utf-8')
+        for bad in ('2026-13', '2026-1'):
+            with self.subTest(bad):
+                (self.root / V600).write_text(original, encoding='utf-8')
+                self.edit(V600, 'date: 2026-11-25', f'date: {bad}')
+                self.assert_refused(V600, 'mac > tested > 0 > date', f"'{bad}' must be a day")
+
     def test_a_file_in_the_wrong_place_is_refused(self):
         (self.root / V600).rename(self.root / 'scanners/epson/v600.md')
         self.assert_refused('scanners/epson/v600.md', 'belong in scanners/epson/perfection-v600-photo.md')
@@ -223,6 +242,32 @@ class CheckTest(unittest.TestCase):
         readme = (self.root / 'README.md').read_text(encoding='utf-8')
         self.assertIn('| Acme | [Film One](scanners/acme/film-one.md) | not known | not known | not known | '
                       'not known | no | Not yet tested |', readme)
+
+    def cell_for(self, mac, windows):
+        lines = lambda results: ''.join(
+            f'    - {{result: {r}, what: x, through: x, system: x, date: 2026-12, source: contributor}}\n' for r in results)
+        header = 'maker: Acme\nmodel: Film One\nusb_ids: []\nkind: film scanner\nsources: [x]\n'
+        for key, results in (('mac', mac), ('windows', windows)):
+            if results:
+                header += f'{key}:\n  tested:\n{lines(results)}'
+        self.add_scanner('scanners/acme/film-one.md', header)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        row = next(line for line in readme.splitlines() if line.startswith('| Acme |'))
+        return row.split('|')[-2].strip()
+
+    def test_a_page_with_only_fails_says_fails(self):
+        self.assertEqual(self.cell_for(['fails'], ['fails']), 'fails, Mac and Windows')
+        self.assertEqual(self.cell_for([], ['fails']), 'fails, Windows')
+
+    def test_a_page_with_partly_and_no_works_says_partly(self):
+        self.assertEqual(self.cell_for(['partly', 'fails'], ['fails']), 'partly, Mac')
+        self.assertEqual(self.cell_for(['partly'], ['partly']), 'partly, Mac and Windows')
+
+    def test_a_page_with_works_still_says_yes(self):
+        self.assertEqual(self.cell_for(['fails'], ['works']), 'yes, Windows')
+        self.assertEqual(self.cell_for(['partly'], ['works']), 'yes, Mac and Windows')
 
     def test_check_mode_fails_when_scanners_json_is_stale(self):
         self.edit('scanners.json', '"optical_dpi": 6400', '"optical_dpi": 4800')
