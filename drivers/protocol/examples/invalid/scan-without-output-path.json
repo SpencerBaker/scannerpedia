@@ -1,0 +1,9 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "Must fail: output_path is required.",
+ "message": {
+  "command": "scan",
+  "device_id": "EPSON Perfection V600",
+  "dpi": 300
+ }
+}

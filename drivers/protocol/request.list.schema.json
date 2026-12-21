@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "request.list.schema.json",
+  "title": "list request",
+  "type": "object",
+  "required": [
+    "command"
+  ],
+  "properties": {
+    "command": {
+      "const": "list"
+    },
+    "timeout": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "seconds; the caller's own limit (the Mac connector only writes it to the trace)"
+    },
+    "cancel_file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "create this file to cancel"
+    },
+    "trace_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "append the trace here"
+    }
+  }
+}

@@ -22,3 +22,5 @@ jobs:
         run: python tools/check.py --check
       - name: Run the tests
         run: python -m unittest discover -s tests -v
+      - name: Check the connector protocol's examples against its schemas
+        run: python drivers/protocol/check_examples.py

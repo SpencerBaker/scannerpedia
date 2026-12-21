@@ -1,0 +1,9 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: device_id of a scanner that is not attached. Epson Perfection V600, Mac connector, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "error",
+  "message": "The scanner is not answering. If it was just switched on, give it a few seconds; otherwise check that it is switched on and its USB cable is connected. Then press Refresh.",
+  "code": "not_answering"
+ }
+}

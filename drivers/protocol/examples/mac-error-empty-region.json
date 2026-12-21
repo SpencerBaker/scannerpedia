@@ -1,0 +1,9 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: region_inches [1, 1, 1, 1]. Epson Perfection V600, Mac connector, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "error",
+  "message": "The driver returned an empty scan area.",
+  "code": "scan_area"
+ }
+}

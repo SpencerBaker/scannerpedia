@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reply.capabilities.schema.json",
+  "title": "capabilities reply",
+  "type": "object",
+  "required": [
+    "event",
+    "data"
+  ],
+  "$defs": {
+    "device": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "driver_version": {
+          "type": "string"
+        },
+        "driver_info": {
+          "type": "string"
+        },
+        "driver_family": {
+          "const": "ica"
+        },
+        "module_path": {
+          "type": "string"
+        },
+        "usb_vendor_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "usb_product_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "transport": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "event": {
+      "const": "result"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "source",
+        "units",
+        "ice_supported",
+        "ice_confirmed",
+        "ice_reason"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/device"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "film_supported": {
+          "type": "boolean",
+          "description": "film requests only: true when a film unit was found and is described"
+        },
+        "ice_supported": {
+          "const": false
+        },
+        "ice_confirmed": {
+          "const": false
+        },
+        "ice_reason": {
+          "type": "string"
+        },
+        "unit_type": {
+          "enum": [
+            0,
+            1,
+            2
+          ],
+          "description": "0 flatbed, 1 positive transparency, 2 negative transparency"
+        },
+        "width": {
+          "type": "object",
+          "required": [
+            "current"
+          ],
+          "properties": {
+            "current": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "height": {
+          "type": "object",
+          "required": [
+            "current"
+          ],
+          "properties": {
+            "current": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "frame_xresolution": {
+          "type": "object",
+          "required": [
+            "minimum",
+            "maximum"
+          ],
+          "properties": {
+            "minimum": {
+              "type": "integer"
+            },
+            "maximum": {
+              "type": "integer"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "maxItems": 64
+            }
+          }
+        },
+        "optical_resolution": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preferred_resolutions": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "bit_depths": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "resolution_ranges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "vendor_features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "document_type": {},
+        "supported_document_types": {}
+      },
+      "if": {
+        "required": [
+          "unit_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "width",
+          "height",
+          "frame_xresolution",
+          "optical_resolution",
+          "preferred_resolutions",
+          "bit_depths",
+          "vendor_features",
+          "resolution_ranges"
+        ]
+      },
+      "else": {
+        "required": [
+          "film_supported"
+        ],
+        "properties": {
+          "film_supported": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Must fail: driver_error_code is a number.",
+ "message": {
+  "event": "error",
+  "message": "x",
+  "driver_error_code": "-9933"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "Must fail: region_inches has four numbers.",
+ "message": {
+  "command": "scan",
+  "device_id": "X",
+  "dpi": 300,
+  "region_inches": [
+   0,
+   0,
+   1
+  ],
+  "output_path": "/tmp/a.raw"
+ }
+}

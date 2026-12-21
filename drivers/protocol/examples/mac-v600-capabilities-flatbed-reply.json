@@ -1,0 +1,86 @@
+{
+ "schema": "reply.capabilities.schema.json",
+ "note": "Captured: request-capabilities-flatbed.json. Epson Perfection V600, Mac connector 3, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "result",
+  "data": {
+   "ice_supported": false,
+   "unit_type": 0,
+   "width": {
+    "current": 8.5
+   },
+   "document_type": 3,
+   "units": [
+    0,
+    1,
+    2
+   ],
+   "source": {
+    "usb_product_id": 314,
+    "manufacturer": "EPSON",
+    "id": "EPSON Perfection V600",
+    "driver_version": "5.8.23",
+    "module_path": "/Library/Image Capture/Devices/EPSON Scanner.app",
+    "usb_vendor_id": 1208,
+    "driver_family": "ica",
+    "transport": "ICTransportTypeUSB",
+    "name": "EPSON Perfection V600",
+    "driver_info": "5.8.23"
+   },
+   "resolution_ranges": [
+    [
+     50,
+     12800
+    ]
+   ],
+   "frame_xresolution": {
+    "minimum": 50,
+    "maximum": 6400
+   },
+   "supported_document_types": [
+    1,
+    3
+   ],
+   "ice_reason": "Epson's Mac drivers do not include Digital ICE, so scans on a Mac are made without it.",
+   "height": {
+    "current": 11.7
+   },
+   "bit_depths": [
+    1,
+    8,
+    16
+   ],
+   "ice_confirmed": false,
+   "preferred_resolutions": [
+    50,
+    72,
+    96,
+    150,
+    200,
+    240,
+    266,
+    300,
+    350,
+    360,
+    400,
+    600,
+    720,
+    800,
+    1200,
+    1600,
+    2400,
+    3200,
+    4800,
+    6400
+   ],
+   "vendor_features": [
+    "VF_UNSHARPMASK",
+    "VF_DESCREEN",
+    "VF_BACKLIGHTCORRECTION",
+    "VF_DUSTREMOVAL",
+    "VF_COLORRESTORATION"
+   ],
+   "optical_resolution": 6400
+  }
+ }
+}

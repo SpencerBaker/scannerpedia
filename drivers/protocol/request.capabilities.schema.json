@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "request.capabilities.schema.json",
+  "title": "capabilities request",
+  "type": "object",
+  "required": [
+    "command",
+    "device_id"
+  ],
+  "properties": {
+    "command": {
+      "const": "capabilities"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "an id from list"
+    },
+    "unit": {
+      "enum": [
+        "film",
+        "flatbed"
+      ],
+      "default": "film",
+      "description": "absent or \"film\": the film (transparency) unit; \"flatbed\": the glass"
+    },
+    "timeout": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "seconds; the caller's own limit (the Mac connector only writes it to the trace)"
+    },
+    "cancel_file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "create this file to cancel"
+    },
+    "trace_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "append the trace here"
+    }
+  }
+}

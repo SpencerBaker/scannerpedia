@@ -1,0 +1,21 @@
+{
+ "schema": "reply.list.schema.json",
+ "note": "Captured: Epson Perfection V600, Mac connector, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "result",
+  "data": [
+   {
+    "driver_family": "ica",
+    "driver_info": "5.8.23",
+    "driver_version": "5.8.23",
+    "id": "EPSON Perfection V600",
+    "manufacturer": "EPSON",
+    "module_path": "/Library/Image Capture/Devices/EPSON Scanner.app",
+    "name": "EPSON Perfection V600",
+    "transport": "ICTransportTypeUSB",
+    "usb_product_id": 314,
+    "usb_vendor_id": 1208
+   }
+  ]
+ }
+}

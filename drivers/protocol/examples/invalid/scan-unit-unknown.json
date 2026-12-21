@@ -1,0 +1,11 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "Must fail: unit is \"film\" or \"flatbed\".",
+ "message": {
+  "command": "scan",
+  "device_id": "X",
+  "unit": "slide",
+  "dpi": 300,
+  "output_path": "/tmp/a.raw"
+ }
+}

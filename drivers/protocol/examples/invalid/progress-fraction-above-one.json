@@ -1,0 +1,9 @@
+{
+ "schema": "event.progress.schema.json",
+ "note": "Must fail: fraction is 0 to 1.",
+ "message": {
+  "event": "progress",
+  "fraction": 1.5,
+  "message": "x"
+ }
+}

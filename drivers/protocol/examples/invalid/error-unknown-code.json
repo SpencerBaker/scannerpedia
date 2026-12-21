@@ -1,0 +1,9 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Must fail: code is one of the listed codes.",
+ "message": {
+  "event": "error",
+  "message": "x",
+  "code": "jammed"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "Must fail: bit_depth is 8 or 16.",
+ "message": {
+  "command": "scan",
+  "device_id": "X",
+  "dpi": 300,
+  "bit_depth": 12,
+  "output_path": "/tmp/a.raw"
+ }
+}

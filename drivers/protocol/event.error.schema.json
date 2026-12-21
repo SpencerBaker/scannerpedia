@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.error.schema.json",
+  "title": "error event",
+  "type": "object",
+  "required": [
+    "event",
+    "message"
+  ],
+  "properties": {
+    "event": {
+      "const": "error"
+    },
+    "message": {
+      "type": "string"
+    },
+    "code": {
+      "enum": [
+        "scan_area",
+        "not_answering",
+        "busy",
+        "cancelled"
+      ]
+    },
+    "driver_error_code": {
+      "type": "integer",
+      "description": "the error the scanner's driver raised during the scan, as ImageCaptureCore numbers it (for example -9933)"
+    },
+    "driver_error_domain": {
+      "type": "string",
+      "description": "the error domain, for example com.apple.ImageCaptureCore"
+    },
+    "driver_error_text": {
+      "type": "string",
+      "description": "the error's own text"
+    }
+  }
+}

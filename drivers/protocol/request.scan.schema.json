@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "request.scan.schema.json",
+  "title": "scan request",
+  "type": "object",
+  "required": [
+    "command",
+    "device_id",
+    "output_path",
+    "dpi"
+  ],
+  "properties": {
+    "command": {
+      "const": "scan"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "enum": [
+        "film",
+        "flatbed"
+      ],
+      "default": "film",
+      "description": "absent or \"film\": the film (transparency) unit; \"flatbed\": the glass"
+    },
+    "output_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the raw picture goes to this path with its extension replaced by .rgb8 or .rgb16"
+    },
+    "dpi": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 12800
+    },
+    "bit_depth": {
+      "enum": [
+        8,
+        16
+      ],
+      "default": 8
+    },
+    "region_inches": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[left, top, right, bottom] in inches, from the chosen unit's top left corner"
+    },
+    "strict_resolution": {
+      "type": "boolean",
+      "default": false
+    },
+    "ice": {
+      "type": "boolean",
+      "default": false,
+      "description": "true is refused: Image Capture offers no Digital ICE"
+    },
+    "timeout": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "seconds; the caller's own limit (the Mac connector only writes it to the trace)"
+    },
+    "cancel_file": {
+      "type": "string",
+      "minLength": 1,
+      "description": "create this file to cancel"
+    },
+    "trace_path": {
+      "type": "string",
+      "minLength": 1,
+      "description": "append the trace here"
+    }
+  }
+}

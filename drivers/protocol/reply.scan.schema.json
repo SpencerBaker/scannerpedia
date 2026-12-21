@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reply.scan.schema.json",
+  "title": "scan reply",
+  "type": "object",
+  "required": [
+    "event",
+    "data"
+  ],
+  "properties": {
+    "event": {
+      "const": "result"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "path",
+        "transfer_format",
+        "region_inches",
+        "dpi",
+        "width",
+        "height",
+        "bit_depth",
+        "gamma",
+        "warnings",
+        "ice_requested",
+        "ice_applied",
+        "ice_evidence",
+        "output_inverted",
+        "positive_transparency",
+        "transfer_info"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transfer_format": {
+          "enum": [
+            "rgb16le",
+            "rgb8"
+          ]
+        },
+        "region_inches": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "dpi": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bit_depth": {
+          "enum": [
+            8,
+            16
+          ]
+        },
+        "gamma": {
+          "type": "null"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ice_requested": {
+          "const": false
+        },
+        "ice_applied": {
+          "const": false
+        },
+        "ice_evidence": {
+          "type": "null"
+        },
+        "output_inverted": {
+          "const": false
+        },
+        "positive_transparency": {
+          "type": "boolean",
+          "description": "true when the positive transparency unit scanned"
+        },
+        "transfer_info": {
+          "type": "object"
+        }
+      },
+      "if": {
+        "properties": {
+          "transfer_format": {
+            "const": "rgb16le"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "bit_depth": {
+            "const": 16
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "bit_depth": {
+            "const": 8
+          }
+        }
+      }
+    }
+  }
+}

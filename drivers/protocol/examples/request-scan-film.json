@@ -1,0 +1,21 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "A film scan with no unit field: the film unit, as before the field existed (paths replaced). Sent to version 3 and to version 2 of the Mac connector, which answered alike.",
+ "message": {
+  "command": "scan",
+  "device_id": "EPSON Perfection V600",
+  "dpi": 300,
+  "bit_depth": 8,
+  "region_inches": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "strict_resolution": false,
+  "ice": false,
+  "timeout": 600,
+  "output_path": "/tmp/scan/film.raw",
+  "trace_path": "/tmp/scan/trace.jsonl"
+ }
+}

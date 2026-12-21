@@ -1,0 +1,8 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: capabilities with unit \"slide\" (exit code 1); the scanner is not touched. Mac connector 3, macOS 27.2.1, 2026-12-21.",
+ "message": {
+  "event": "error",
+  "message": "Unknown unit. Ask for \"film\" or \"flatbed\", or leave unit out for film."
+ }
+}

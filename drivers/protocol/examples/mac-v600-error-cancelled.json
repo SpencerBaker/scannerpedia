@@ -1,0 +1,9 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: the cancel file appeared during a film scan. Epson Perfection V600, Mac connector 2, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21. In that run the driver raised error -9933, then -9924 (scan cancelled), before it stopped; version 3 adds the first of them to this event as the driver_error_ fields.",
+ "message": {
+  "event": "error",
+  "message": "Scan cancelled.",
+  "code": "cancelled"
+ }
+}

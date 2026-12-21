@@ -1,0 +1,10 @@
+{
+ "schema": "request.capabilities.schema.json",
+ "note": "Sent in the runs above.",
+ "message": {
+  "command": "capabilities",
+  "device_id": "EPSON Perfection V600",
+  "timeout": 90,
+  "trace_path": "/tmp/scan/trace.jsonl"
+ }
+}

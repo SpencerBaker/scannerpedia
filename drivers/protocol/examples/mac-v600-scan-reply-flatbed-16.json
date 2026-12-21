@@ -1,0 +1,53 @@
+{
+ "schema": "reply.scan.schema.json",
+ "note": "Captured: request-scan-flatbed-16.json. Epson Perfection V600, Mac connector 3, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "result",
+  "data": {
+   "ice_requested": false,
+   "ice_applied": false,
+   "gamma": null,
+   "width": 300,
+   "positive_transparency": false,
+   "path": "/tmp/scan/flatbed16.rgb16",
+   "dpi": 300,
+   "transfer_info": {
+    "unit": "flatbed",
+    "bridge": "ica",
+    "bits_per_component": 16,
+    "seconds": 8.91,
+    "big_endian": false,
+    "seconds_to_first_band": 7.89,
+    "color_profile": "",
+    "features_off": [
+     "VF_UNSHARPMASK",
+     "VF_DESCREEN",
+     "VF_BACKLIGHTCORRECTION",
+     "VF_DUSTREMOVAL",
+     "VF_COLORRESTORATION"
+    ],
+    "max_rows_per_band": 300,
+    "levels_p99": [
+     245,
+     248,
+     248
+    ],
+    "features_not_off": [],
+    "bands": 1,
+    "driver": "5.8.23"
+   },
+   "height": 300,
+   "bit_depth": 16,
+   "warnings": [],
+   "ice_evidence": null,
+   "output_inverted": false,
+   "transfer_format": "rgb16le",
+   "region_inches": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ }
+}

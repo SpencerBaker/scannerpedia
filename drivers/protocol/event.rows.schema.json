@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event.rows.schema.json",
+  "title": "rows event (16-bit scans)",
+  "type": "object",
+  "required": [
+    "event",
+    "path",
+    "width",
+    "height",
+    "rows",
+    "region_inches"
+  ],
+  "properties": {
+    "event": {
+      "const": "rows"
+    },
+    "path": {
+      "type": "string"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "region_inches": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  }
+}

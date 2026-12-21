@@ -1,0 +1,22 @@
+{
+ "schema": "request.scan.schema.json",
+ "note": "Sent by examples/scan_example.py --unit flatbed --region 0,0,1,1 --bits 16 (paths replaced).",
+ "message": {
+  "command": "scan",
+  "device_id": "EPSON Perfection V600",
+  "unit": "flatbed",
+  "dpi": 300,
+  "bit_depth": 16,
+  "region_inches": [
+   0.0,
+   0.0,
+   1.0,
+   1.0
+  ],
+  "strict_resolution": false,
+  "timeout": 600,
+  "output_path": "/tmp/scan/flatbed16.png",
+  "trace_path": "/tmp/scan/flatbed16.trace.jsonl",
+  "cancel_file": "/tmp/scan/cancel"
+ }
+}

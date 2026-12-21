@@ -1,0 +1,11 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: the answer to request-scan-film.json. Every film scan through Image Capture ended this way on this Mac that day; version 2 of the connector sent the same message without the driver_error_ fields. Epson Perfection V600, Mac connector 3, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "message": "The scanner sent 0 of 0 rows.",
+  "driver_error_text": "An error occurred during scanning.",
+  "event": "error",
+  "driver_error_domain": "com.apple.ImageCaptureCore",
+  "driver_error_code": -9933
+ }
+}

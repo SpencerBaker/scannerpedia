@@ -1,0 +1,12 @@
+{
+ "schema": "request.capabilities.schema.json",
+ "note": "Sent by examples/scan_example.py --unit flatbed (paths replaced).",
+ "message": {
+  "command": "capabilities",
+  "device_id": "EPSON Perfection V600",
+  "timeout": 90,
+  "unit": "flatbed",
+  "trace_path": "/tmp/scan/flatbed8.trace.jsonl",
+  "cancel_file": "/tmp/scan/cancel"
+ }
+}

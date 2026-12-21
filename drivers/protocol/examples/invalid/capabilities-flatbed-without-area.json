@@ -1,0 +1,20 @@
+{
+ "schema": "reply.capabilities.schema.json",
+ "note": "Must fail: a described unit (unit_type) needs its area and resolutions.",
+ "message": {
+  "event": "result",
+  "data": {
+   "source": {
+    "id": "a",
+    "name": "a"
+   },
+   "units": [
+    0
+   ],
+   "unit_type": 0,
+   "ice_supported": false,
+   "ice_confirmed": false,
+   "ice_reason": "x"
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "reply.scan.schema.json",
+ "note": "Must fail: rgb16le comes with bit_depth 16.",
+ "message": {
+  "event": "result",
+  "data": {
+   "path": "/tmp/a.rgb16",
+   "transfer_format": "rgb16le",
+   "region_inches": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "dpi": 300,
+   "width": 300,
+   "height": 300,
+   "bit_depth": 8,
+   "gamma": null,
+   "warnings": [],
+   "ice_requested": false,
+   "ice_applied": false,
+   "ice_evidence": null,
+   "output_inverted": false,
+   "positive_transparency": true,
+   "transfer_info": {}
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "reply.capabilities.schema.json",
+ "note": "Must fail: film_supported true needs the unit fields.",
+ "message": {
+  "event": "result",
+  "data": {
+   "source": {
+    "id": "a",
+    "name": "a"
+   },
+   "units": [
+    0,
+    1
+   ],
+   "film_supported": true,
+   "ice_supported": false,
+   "ice_confirmed": false,
+   "ice_reason": "x"
+  }
+ }
+}
