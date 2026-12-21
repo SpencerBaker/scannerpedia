@@ -91,9 +91,14 @@ python -m venv .venv
 
 The same check runs on every pull request.
 
-## Coming next
+## Drivers
 
-`drivers/`: our code that runs scanners, starting with our connectors to the makers' drivers.
+`drivers/` holds our code that runs scanners. Today that is a connector for the Mac: a small program that drives
+the scanner maker's Image Capture driver, so any program can scan through it with one line of JSON. Beside it are
+the protocol it speaks, with a schema and real examples for every message, and an example program that scans to a
+PNG file. See [`drivers/README.md`](drivers/README.md).
+
+A Windows connector, and drivers of our own that run a scanner without the maker's software, are coming.
 
 ## Who keeps it
 
