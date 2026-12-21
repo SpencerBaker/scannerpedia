@@ -2,6 +2,115 @@
   "format": 1,
   "scanners": [
     {
+      "display_name": "Canon CanoScan LiDE 400",
+      "file": "scanners/canon/canoscan-lide-400.md",
+      "film": [],
+      "infrared": false,
+      "key": "lide-400",
+      "kind": "flatbed",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "link": "https://ij.manual.canon/ij/webmanual/WebPortal/PTL/ptl-setup.html?lng=en&type=setup&mdl=LiDE+400&area=us&os=m",
+            "name": "IJ Scan Utility Lite",
+            "note": "Canon's scanning program for the Mac. Canon's guide says other programs scan with it through AirPrint, which is built into macOS."
+          }
+        ],
+        "our_driver": false,
+        "route": "built into the system"
+      },
+      "maker": "Canon",
+      "model": "CanoScan LiDE 400",
+      "name_tokens": [
+        "LiDE 400"
+      ],
+      "optical_dpi": 4800,
+      "sources": [
+        "Canon's specifications in its online manual: https://ij.manual.canon/ij/webmanual/ScanUtility/All/LiDE%20400/1.0/EN/SU/su-020.html",
+        "Canon's manual, scanning with the WIA driver (50 to 600 DPI): https://ij.manual.canon/ij/webmanual/ScanUtility/W/LiDE%20400/1.1/EN/SU/su-401.html",
+        "Canon's online manual for the LiDE 400 (IJ Scan Utility on Windows, IJ Scan Utility Lite on a Mac): https://ij.manual.canon/ij/webmanual/Manual/All/LiDE%20400/EN/CNT/Top.html",
+        "Canon's guide to IJ Scan Utility Lite, scanning through AirPrint on a Mac: https://ij.manual.canon/ij/webmanual/ScanUtilityLite/M/3.3/EN/SUL/sul-602.html",
+        "Canon's setup page for the LiDE 400: https://ij.manual.canon/ij/webmanual/WebPortal/PTL/ptl-setup.html?lng=en&type=setup&mdl=LiDE+400&area=us&os=m",
+        "The USB id list at linux-usb.org (usb.ids, version 2026.11.25): http://www.linux-usb.org/usb.ids",
+        "A FrontBack Scanner user's report, December 2026"
+      ],
+      "usb_ids": [
+        "04a9:1912"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "link": "https://ij.manual.canon/ij/webmanual/WebPortal/PTL/ptl-setup.html?lng=en&type=setup&mdl=LiDE+400&area=us&os=m",
+            "name": "ScanGear",
+            "note": "Canon's TWAIN driver, used by Canon's IJ Scan Utility. Canon's WIA driver, used by other programs, stops at 600 DPI."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-12-01",
+            "result": "partly",
+            "source": "a user's report",
+            "system": "Windows (version not known)",
+            "through": "FrontBack Scanner for Windows (version not known)",
+            "what": "scans through Canon's WIA driver, at no more than 600 DPI"
+          }
+        ]
+      }
+    },
+    {
+      "display_name": "Canon PIXMA TS3355",
+      "file": "scanners/canon/pixma-ts3355.md",
+      "film": [],
+      "key": "ts3355",
+      "kind": "multifunction printer",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "link": "https://www.canon-europe.com/support/consumer/products/printers/pixma/ts-series/pixma-ts3355.html",
+            "name": "IJ Scan Utility Lite",
+            "note": "Canon's scanning program for the Mac. Other programs reach the scanner through macOS's own driver."
+          }
+        ],
+        "our_driver": false,
+        "route": "built into the system"
+      },
+      "maker": "Canon",
+      "model": "PIXMA TS3355",
+      "name_tokens": [
+        "TS3355",
+        "TS3300 series"
+      ],
+      "optical_dpi": 600,
+      "sources": [
+        "Canon's online manual for the TS3300 series, which names the TS3355: https://ij.manual.canon/ij/webmanual/Manual/All/TS3300%20series/EN/CNT/Top.html",
+        "Canon's specifications in that manual: https://ij.manual.canon/ij/webmanual/Manual/All/TS3300%20series/EN/UG/ug-187.html",
+        "Canon's manual, scanning with the WIA driver: https://ij.manual.canon/ij/webmanual/ScanUtility/W/TS3300%20series/1.1/EN/SU/su-401.html",
+        "Canon's manual contents (IJ Scan Utility and ScanGear on Windows, IJ Scan Utility Lite on a Mac): https://ij.manual.canon/ij/webmanual/Manual/All/TS3300%20series/EN/CNT/cnt_sitemap.html",
+        "Canon's support and downloads page for the TS3355: https://www.canon-europe.com/support/consumer/products/printers/pixma/ts-series/pixma-ts3355.html",
+        "A FrontBack Scanner user's report, November 2026",
+        "FrontBack Scanner for Mac 1.7.2's release notes (the message for a scanner in use)"
+      ],
+      "usb_ids": [],
+      "windows": {
+        "interface": "TWAIN",
+        "needs": [
+          {
+            "link": "https://www.canon-europe.com/support/consumer/products/printers/pixma/ts-series/pixma-ts3355.html",
+            "name": "MP Drivers",
+            "note": "Canon's driver package. Its scanner drivers are ScanGear (TWAIN) and a WIA driver; IJ Scan Utility is its scanning program."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
       "display_name": "Epson Expression 10000XL",
       "file": "scanners/epson/expression-10000xl.md",
       "film": [
@@ -1391,7 +1500,8 @@
         "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
         "Hamrick's VueScan page for this model (film and infrared)",
         "Timeline Negative Scanner's model table",
-        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/",
+        "A Timeline Negative Scanner user's report, December 2026"
       ],
       "usb_ids": [
         "04b8:0119"
@@ -1403,11 +1513,23 @@
           {
             "infrared": true,
             "name": "Epson Scan",
-            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+            "note": "Epson offers it. Version 3.24 has been seen running with this scanner on Windows 11.",
+            "version": "3.24"
           }
         ],
         "our_driver": false,
-        "route": "maker's driver"
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-12-01",
+            "driver": "Epson Scan 3.24",
+            "result": "fails",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Timeline Negative Scanner 0.20.17",
+            "what": "film previews, each stopped by the app's Digital ICE question"
+          }
+        ]
       }
     },
     {
@@ -1530,7 +1652,45 @@
           }
         ],
         "our_driver": false,
-        "route": "maker's driver"
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-12-01",
+            "driver": "Epson Scan 3.04",
+            "result": "fails",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Timeline Negative Scanner, a version before 0.20.20",
+            "what": "film previews, each stopped by the app's Digital ICE question"
+          },
+          {
+            "date": "2026-12-01",
+            "driver": "Epson Scan 3.04",
+            "result": "works",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Timeline Negative Scanner 0.20.20",
+            "what": "film previews, and the one-time Digital ICE check"
+          },
+          {
+            "date": "2026-12-01",
+            "driver": "Epson Scan 3.04",
+            "result": "partly",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Timeline Negative Scanner 0.20.20",
+            "what": "a plain 2,400 DPI film scan in two parts; the second part would not start"
+          },
+          {
+            "date": "2026-12-01",
+            "driver": "Epson Scan 3.04",
+            "result": "partly",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Timeline Negative Scanner 0.20.20",
+            "what": "film scans with Digital ICE; the photographs came out poor, for a reason not yet known"
+          }
+        ]
       }
     },
     {
@@ -2118,7 +2278,8 @@
         "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
         "Hamrick's VueScan page for this model (film and infrared)",
         "Timeline Negative Scanner's model table",
-        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/",
+        "A FrontBack Scanner user's report, December 2026"
       ],
       "usb_ids": [
         "04b8:0130"
@@ -2130,11 +2291,45 @@
           {
             "infrared": true,
             "name": "Epson Scan",
-            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+            "note": "Epson offers it. A user has reported scanning with it on Windows 11."
           }
         ],
         "our_driver": false,
-        "route": "maker's driver"
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-12-01",
+            "result": "works",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Epson Scan (version not known)",
+            "what": "scans"
+          },
+          {
+            "date": "2026-12-01",
+            "result": "works",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "Windows Scan, Microsoft's scanning app (version not known)",
+            "what": "scans"
+          },
+          {
+            "date": "2026-12-01",
+            "result": "works",
+            "source": "a user's report",
+            "system": "Windows 10",
+            "through": "FrontBack Scanner for Windows (version not known)",
+            "what": "scans of prints"
+          },
+          {
+            "date": "2026-12-01",
+            "result": "fails",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "FrontBack Scanner for Windows (version not known)",
+            "what": "Preview stops with the error \"Access is denied\""
+          }
+        ]
       }
     },
     {
@@ -2617,6 +2812,75 @@
         ],
         "our_driver": false,
         "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "HP LaserJet MFP M140w",
+      "file": "scanners/hp/laserjet-mfp-m140w.md",
+      "film": [],
+      "key": "m140w",
+      "kind": "multifunction printer",
+      "mac": {
+        "needs": [
+          {
+            "link": "https://www.hp.com/support/ljM139MFP",
+            "name": "HP Smart",
+            "note": "HP's app for printing and scanning, for macOS 10.14 and later, also in the Mac App Store."
+          },
+          {
+            "link": "https://www.hp.com/support/ljM139MFP",
+            "name": "HP Easy Scan"
+          }
+        ],
+        "our_driver": false
+      },
+      "maker": "HP",
+      "model": "LaserJet MFP M140w",
+      "name_tokens": [
+        "M140w",
+        "M139-M142",
+        "M139M142"
+      ],
+      "optical_dpi": 600,
+      "sources": [
+        "HP's specifications: https://hp.com/ie-en/products/printers/product-details/product-specifications/34443704",
+        "HP's user guide for the M139-M142 series: https://h10032.www1.hp.com/ctg/Manual/c07833315.pdf",
+        "HP's support page for the M139-M142 series: https://www.hp.com/support/ljM139MFP",
+        "A FrontBack Scanner user's report, December 2026"
+      ],
+      "usb_ids": [],
+      "windows": {
+        "interface": "WIA",
+        "max_dpi": 600,
+        "our_driver": false,
+        "route": "built into the system",
+        "tested": [
+          {
+            "date": "2026-12-01",
+            "result": "partly",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "FrontBack Scanner for Windows",
+            "what": "scans over Wi-Fi through Windows' WSD Scan Device driver, at 75, 150 and 300 DPI only"
+          },
+          {
+            "date": "2026-12-01",
+            "driver": "HP's full software (version not known)",
+            "result": "fails",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "FrontBack Scanner for Windows",
+            "what": "scans over USB through HP's drivers (WIA and TWAIN), which reported the scanner offline"
+          },
+          {
+            "date": "2026-12-01",
+            "result": "works",
+            "source": "a user's report",
+            "system": "Windows 11",
+            "through": "FrontBack Scanner for Windows",
+            "what": "600 DPI colour scans through Windows' own eSCL driver, after the printer was removed and added again"
+          }
+        ]
       }
     }
   ]

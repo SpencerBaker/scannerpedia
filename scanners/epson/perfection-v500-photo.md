@@ -25,9 +25,34 @@ windows:
   needs:
     - name: Epson Scan
       infrared: yes
-      note: "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+      note: "Epson offers it. A user has reported scanning with it on Windows 11."
   our_driver: no
   max_dpi: 6400
+  tested:
+    - result: works
+      what: scans
+      through: Epson Scan (version not known)
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
+    - result: works
+      what: scans
+      through: Windows Scan, Microsoft's scanning app (version not known)
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
+    - result: works
+      what: scans of prints
+      through: FrontBack Scanner for Windows (version not known)
+      system: Windows 10
+      date: 2026-12-01
+      source: a user's report
+    - result: fails
+      what: Preview stops with the error "Access is denied"
+      through: FrontBack Scanner for Windows (version not known)
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
 sources:
   - "Epson's specifications: https://www.epson.com.au/products/scanner/perfectionv500photo_specs.asp"
   - "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)"
@@ -35,6 +60,7 @@ sources:
   - "Hamrick's VueScan page for this model (film and infrared)"
   - "Timeline Negative Scanner's model table"
   - "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+  - "A FrontBack Scanner user's report, December 2026"
 ---
 
 # Epson Perfection V500 Photo
@@ -67,10 +93,11 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## On Windows
 
-Nobody has reported running this scanner here yet. These steps follow Epson's documents and drivers.
+One user has reported scanning with this scanner on Windows 10 and 11 (see Known problems). Otherwise these steps
+follow Epson's documents and drivers.
 
 1. Get **Epson Scan** from Epson's support and downloads page for the Perfection V500 Photo and install it. It was
-   version 3.7.7.0 on 2026-11-25. Whether it still installs on Windows 11 is not confirmed.
+   version 3.7.7.0 on 2026-11-25. A user has reported scanning with Epson Scan on Windows 11.
 2. Connect the scanner with its USB cable and switch it on.
 3. Check that Windows sees it: open Epson Scan and check that it finds the scanner.
 4. To scan a print: put it face down on the glass, close the lid and scan with Epson Scan.
@@ -85,4 +112,7 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## Known problems
 
-None reported yet.
+- **Windows 11: FrontBack Scanner's Preview stops with "Access is denied".** With FrontBack Scanner for Windows on
+  Windows 11, Preview stopped with the error "Access is denied". The same scanner worked in FrontBack Scanner on
+  Windows 10, and in Epson Scan and in Microsoft's Windows Scan app on Windows 11. The cause is not known yet.
+  On Windows 11, scan prints with Epson Scan or Windows Scan for now.

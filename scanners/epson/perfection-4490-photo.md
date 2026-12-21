@@ -24,10 +24,19 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan
+      version: "3.24"
       infrared: yes
-      note: "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+      note: "Epson offers it. Version 3.24 has been seen running with this scanner on Windows 11."
   our_driver: no
   max_dpi: 4800
+  tested:
+    - result: fails
+      what: film previews, each stopped by the app's Digital ICE question
+      through: Timeline Negative Scanner 0.20.17
+      driver: Epson Scan 3.24
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
 sources:
   - "Epson's specifications: https://www.epson.com.au/products/scanner/perfection4490photo_specs.asp"
   - "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)"
@@ -35,6 +44,7 @@ sources:
   - "Hamrick's VueScan page for this model (film and infrared)"
   - "Timeline Negative Scanner's model table"
   - "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+  - "A Timeline Negative Scanner user's report, December 2026"
 ---
 
 # Epson Perfection 4490 Photo
@@ -68,10 +78,11 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## On Windows
 
-Nobody has reported running this scanner here yet. These steps follow Epson's documents and drivers.
+One user has reported trying this scanner on Windows 11 (see Known problems). Otherwise these steps follow Epson's
+documents and drivers.
 
 1. Get **Epson Scan** from Epson's support and downloads page for the Perfection 4490 Photo and install it. It was
-   version 3.24 on 2026-11-25. Whether it still installs on Windows 11 is not confirmed.
+   version 3.24 on 2026-11-25. A user's report shows that version running with this scanner on Windows 11.
 2. Connect the scanner with its USB cable and switch it on.
 3. Check that Windows sees it: open Epson Scan and check that it finds the scanner.
 4. To scan a print: put it face down on the glass, close the lid and scan with Epson Scan.
@@ -86,4 +97,9 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## Known problems
 
-None reported yet.
+- **Windows: Timeline Negative Scanner 0.20.17 stops at every Preview.** With Epson Scan 3.24 on Windows 11, each
+  Preview stopped with the message that the Epson driver did not report Digital ICE capability operations, even
+  with dust removal off. The app asks the driver about its Digital ICE switch before every scan, and this driver
+  gave no answer. The 4990 had the same stop. Timeline Negative Scanner 0.20.20 and later go on scanning without
+  that answer: the reported Preview, replayed against 0.20.20, passes, but no 4490 has confirmed it yet. In December
+  2026 the version on the app's download page for Windows was still 0.20.17.

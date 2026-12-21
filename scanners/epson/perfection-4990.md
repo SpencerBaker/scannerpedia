@@ -28,6 +28,35 @@ windows:
       note: "Epson offers none for Windows 10 or 11. Version 3.04 has been seen to run on Windows 11."
   our_driver: no
   max_dpi: 4800
+  tested:
+    - result: fails
+      what: film previews, each stopped by the app's Digital ICE question
+      through: Timeline Negative Scanner, a version before 0.20.20
+      driver: Epson Scan 3.04
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
+    - result: works
+      what: film previews, and the one-time Digital ICE check
+      through: Timeline Negative Scanner 0.20.20
+      driver: Epson Scan 3.04
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
+    - result: partly
+      what: a plain 2,400 DPI film scan in two parts; the second part would not start
+      through: Timeline Negative Scanner 0.20.20
+      driver: Epson Scan 3.04
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
+    - result: partly
+      what: film scans with Digital ICE; the photographs came out poor, for a reason not yet known
+      through: Timeline Negative Scanner 0.20.20
+      driver: Epson Scan 3.04
+      system: Windows 11
+      date: 2026-12-01
+      source: a user's report
 sources:
   - "Epson's guide, specifications: https://support2.epson.net/manuals/english/scanner/perfection4990/ref_g/SPECS_2.HTM"
   - "Epson's guide, Digital ICE: https://support2.epson.net/manuals/english/scanner/perfection4990/ref_g/SET_1.HTM"
@@ -67,7 +96,8 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## On Windows
 
-Nobody has reported running this scanner here yet. These steps follow Epson's documents and drivers.
+One user has reported running this scanner on Windows 11 with Epson Scan 3.04 (see Known problems). Otherwise these
+steps follow Epson's documents and drivers.
 
 1. Epson offers **Epson Scan** for this scanner for older versions of Windows only, and none for Windows 10 or 11.
    On an older Windows, get it from Epson's support and downloads page for the Perfection 4990 and install it.
@@ -81,8 +111,17 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 
 ## Known problems
 
-- **Windows 11: other programs may get no Digital ICE.** With Epson Scan 3.04 on Windows 11, the driver did not
-  answer another program that asked for its Digital ICE switch. Timeline Negative Scanner 0.20.20 and later is made
-  to go on scanning without it.
+- **Windows 11: the driver does not answer a question about Digital ICE.** With Epson Scan 3.04 on Windows 11,
+  the driver gave no answer when another program asked whether it has a Digital ICE switch. Timeline Negative
+  Scanner before 0.20.20 stopped every Preview because of this. 0.20.20 and later go on without the answer: on
+  one user's 4990, 0.20.20's Preview and its one-time Digital ICE check then worked. The photographs scanned
+  there with Digital ICE came out poor, and the cause is not known yet. In December 2026 the version on the app's
+  download page for Windows was still 0.20.17.
+- **Windows 11: the second part of a long scan would not start.** After a plain 2,400 DPI pass of about 80
+  megapixels, Epson Scan 3.04 refused to start the next part of the scan a moment later, with Epson's box "EPSON
+  Scan cannot be started", which offers its Troubleshooting Assistant. Shorter passes, and passes with Digital ICE,
+  went on to the next part without trouble. The likely cause is that the scanner is still busy just after a long
+  pass; that is not proven. Timeline Negative Scanner 0.20.21 answers No on that box, waits 5, 10 and then 15
+  seconds and tries again; it has not been tried on a 4990 yet.
 - **Windows 10 and 11: Epson offers no driver.** Scan with other scanning software, such as VueScan or SilverFast,
   or use a Mac.
