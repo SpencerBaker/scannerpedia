@@ -2,6 +2,2200 @@
   "format": 1,
   "scanners": [
     {
+      "display_name": "Epson Expression 10000XL",
+      "file": "scanners/epson/expression-10000xl.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 16.5,
+        "width_in": 12.2
+      },
+      "infrared": false,
+      "key": "10000xl",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 10000XL",
+      "name_tokens": [
+        "10000XL",
+        "ES-10000G"
+      ],
+      "optical_dpi": 2400,
+      "sources": [
+        "Epson's specifications for the 11000XL (the film unit of this line): https://epson.com.au/products/scanner/expression11000XL_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0129"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Expression 11000XL",
+      "file": "scanners/epson/expression-11000xl.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 16.5,
+        "width_in": 12.2
+      },
+      "infrared": false,
+      "key": "11000xl",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 11000XL",
+      "name_tokens": [
+        "11000XL",
+        "ES-G11000"
+      ],
+      "optical_dpi": 2400,
+      "sources": [
+        "Epson's specifications: https://epson.com.au/products/scanner/expression11000XL_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:014b"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Expression 12000XL",
+      "file": "scanners/epson/expression-12000xl.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 16.5,
+        "width_in": 12.2
+      },
+      "infrared": false,
+      "key": "12000xl",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan 2",
+            "note": "Installs the Image Capture driver for this scanner."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 12000XL",
+      "name_tokens": [
+        "12000XL",
+        "DS-G20000"
+      ],
+      "optical_dpi": 2400,
+      "sources": [
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan 2"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Expression 13000XL",
+      "file": "scanners/epson/expression-13000xl.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 16.5,
+        "width_in": 12.2
+      },
+      "infrared": false,
+      "key": "13000xl",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan 2",
+            "note": "Installs the Image Capture driver for this scanner."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 13000XL",
+      "name_tokens": [
+        "13000XL",
+        "DS-G30000"
+      ],
+      "optical_dpi": 2400,
+      "sources": [
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan 2"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Expression 1600",
+      "file": "scanners/epson/expression-1600.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": false,
+      "key": "exp1600",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 1600",
+      "name_tokens": [
+        "1600",
+        "ES-2000"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0107"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Expression 1640XL",
+      "file": "scanners/epson/expression-1640xl.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": false,
+      "key": "exp1640xl",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 1640XL",
+      "name_tokens": [
+        "1640XL",
+        "ES-8500"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0109"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Expression 1680",
+      "file": "scanners/epson/expression-1680.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": false,
+      "key": "exp1680",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Expression 1680",
+      "name_tokens": [
+        "1680",
+        "ES-2200"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:010e"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson F-3200",
+      "file": "scanners/epson/f-3200.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": false,
+      "key": "f3200",
+      "kind": "film scanner",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "F-3200",
+      "name_tokens": [
+        "F-3200",
+        "F3200"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:080a"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson GT-X830",
+      "file": "scanners/epson/gt-x830.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": true,
+      "key": "gt-x830",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "GT-X830",
+      "name_tokens": [
+        "GT-X830"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0153"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson GT-X970",
+      "file": "scanners/epson/gt-x970.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 9.72,
+        "width_in": 5.87
+      },
+      "infrared": true,
+      "key": "gt-x970",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "GT-X970",
+      "name_tokens": [
+        "GT-X970"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0135"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1200",
+      "file": "scanners/epson/perfection-1200.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1200",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1200",
+      "name_tokens": [
+        "1200",
+        "1200U",
+        "1200S",
+        "GT-7600"
+      ],
+      "other_names": [
+        "GT-7600"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0104"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1240",
+      "file": "scanners/epson/perfection-1240.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1240",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1240",
+      "name_tokens": [
+        "1240",
+        "1240U",
+        "GT-7700"
+      ],
+      "other_names": [
+        "GT-7700"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:010b"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1250",
+      "file": "scanners/epson/perfection-1250.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1250",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1250",
+      "name_tokens": [
+        "1250",
+        "GT-7200"
+      ],
+      "other_names": [
+        "GT-7200"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:010f"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1260",
+      "file": "scanners/epson/perfection-1260.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1260",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1260",
+      "name_tokens": [
+        "1260",
+        "GT-7300"
+      ],
+      "other_names": [
+        "GT-7300"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:011d"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1640",
+      "file": "scanners/epson/perfection-1640.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1640",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1640",
+      "name_tokens": [
+        "1640",
+        "1640SU",
+        "GT-8700"
+      ],
+      "other_names": [
+        "GT-8700"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:010a"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1650",
+      "file": "scanners/epson/perfection-1650.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1650",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1650",
+      "name_tokens": [
+        "1650",
+        "GT-8200"
+      ],
+      "other_names": [
+        "GT-8200"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0110"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1660",
+      "file": "scanners/epson/perfection-1660.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1660",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1660",
+      "name_tokens": [
+        "1660",
+        "GT-8300"
+      ],
+      "other_names": [
+        "GT-8300"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:011e"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 1670",
+      "file": "scanners/epson/perfection-1670.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "1670",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 1670",
+      "name_tokens": [
+        "1670",
+        "GT-8400"
+      ],
+      "other_names": [
+        "GT-8400"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:011f"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection 2400",
+      "file": "scanners/epson/perfection-2400.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "2400",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 2400",
+      "name_tokens": [
+        "2400",
+        "GT-9300"
+      ],
+      "other_names": [
+        "GT-9300"
+      ],
+      "sources": [
+        "Epson's specifications: https://www.epson.com.au/products/scanner/perfection2400P_Specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:011b"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 2450",
+      "file": "scanners/epson/perfection-2450.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": false,
+      "key": "2450",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 2450",
+      "name_tokens": [
+        "2450",
+        "GT-9700"
+      ],
+      "optical_dpi": 2400,
+      "other_names": [
+        "GT-9700"
+      ],
+      "sources": [
+        "The Epson 2450 manual at ManualsLib: https://www.manualslib.com/manual/49043/Epson-2450.html?page=8",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0112"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 2480",
+      "file": "scanners/epson/perfection-2480.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "2480",
+        "name": "Epson Perfection 2480 / 2580"
+      },
+      "infrared": false,
+      "key": "2480",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 2480",
+      "name_tokens": [
+        "2480",
+        "GT-F500",
+        "F500"
+      ],
+      "optical_dpi": 2400,
+      "other_names": [
+        "GT-F500"
+      ],
+      "sources": [
+        "Epson's specifications: https://support2.epson.net/manuals/english/scanner/perfection2480p2580p/REF_G/SPEC_3.HTM",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0121"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 2580",
+      "file": "scanners/epson/perfection-2580.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "2480",
+        "name": "Epson Perfection 2480 / 2580"
+      },
+      "infrared": false,
+      "key": "2580",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 2580",
+      "name_tokens": [
+        "2580",
+        "GT-F550",
+        "F550"
+      ],
+      "optical_dpi": 2400,
+      "other_names": [
+        "GT-F550"
+      ],
+      "sources": [
+        "Epson's specifications: https://support2.epson.net/manuals/english/scanner/perfection2480p2580p/REF_G/SPEC_3.HTM",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0121"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 2400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 3170",
+      "file": "scanners/epson/perfection-3170-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": false,
+      "key": "3170",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 3170 Photo",
+      "name_tokens": [
+        "3170",
+        "GT-9400"
+      ],
+      "optical_dpi": 3200,
+      "other_names": [
+        "GT-9400"
+      ],
+      "sources": [
+        "Epson's guide, specifications: https://support2.epson.net/manuals/english/scanner/perfection3170photo/ref_g/SPECS_2.HTM",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0116"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 3200",
+      "file": "scanners/epson/perfection-3200.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": false,
+      "key": "3200",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 3200",
+      "name_tokens": [
+        "3200",
+        "GT-9800"
+      ],
+      "optical_dpi": 3200,
+      "other_names": [
+        "GT-9800"
+      ],
+      "sources": [
+        "Epson's specifications: https://epson.com.au/products/scanner/perfection3200P_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:011c"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 3490",
+      "file": "scanners/epson/perfection-3490.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "3490",
+        "name": "Epson Perfection 3490 / 3590"
+      },
+      "infrared": false,
+      "key": "3490",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 3490",
+      "name_tokens": [
+        "3490",
+        "GT-F520",
+        "F520"
+      ],
+      "optical_dpi": 3200,
+      "other_names": [
+        "GT-F520"
+      ],
+      "sources": [
+        "Epson's specifications: https://support.epson-europe.com/onlineguides/en/perf3490/html/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0122"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 3590",
+      "file": "scanners/epson/perfection-3590.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "3490",
+        "name": "Epson Perfection 3490 / 3590"
+      },
+      "infrared": false,
+      "key": "3590",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 3590",
+      "name_tokens": [
+        "3590",
+        "GT-F570",
+        "F570"
+      ],
+      "optical_dpi": 3200,
+      "other_names": [
+        "GT-F570"
+      ],
+      "sources": [
+        "Epson's specifications for its twin, the 3490: https://support.epson-europe.com/onlineguides/en/perf3490/html/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0122"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 4180",
+      "file": "scanners/epson/perfection-4180.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": false,
+      "key": "4180",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 4180",
+      "name_tokens": [
+        "4180",
+        "GT-F600"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F600"
+      ],
+      "sources": [
+        "Epson's specifications: https://epson.co.nz/products/scanner/perfection4180p_Specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0118"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 4490",
+      "file": "scanners/epson/perfection-4490-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": true,
+      "key": "4490",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 4490 Photo",
+      "name_tokens": [
+        "4490",
+        "GT-X750"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-X750"
+      ],
+      "sources": [
+        "Epson's specifications: https://www.epson.com.au/products/scanner/perfection4490photo_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0119"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 4870",
+      "file": "scanners/epson/perfection-4870.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": true,
+      "key": "4870",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 4870",
+      "name_tokens": [
+        "4870",
+        "GT-X700"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-X700"
+      ],
+      "sources": [
+        "Epson's guide, specifications: https://support2.epson.net/manuals/english/scanner/perfection4870/ref_g/SPECS_2.HTM",
+        "Epson's product page (Digital ICE for film): https://epson.com.au/products/scanner/perfection4870P.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0128"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection 4990",
+      "file": "scanners/epson/perfection-4990.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "infrared": true,
+      "key": "4990",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection 4990",
+      "name_tokens": [
+        "4990",
+        "GT-X800"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-X800"
+      ],
+      "sources": [
+        "Epson's guide, specifications: https://support2.epson.net/manuals/english/scanner/perfection4990/ref_g/SPECS_2.HTM",
+        "Epson's guide, Digital ICE: https://support2.epson.net/manuals/english/scanner/perfection4990/ref_g/SET_1.HTM",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/",
+        "A scanner report from a Timeline Negative Scanner user, December 2026 (Windows 11)"
+      ],
+      "usb_ids": [
+        "04b8:012a"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan (made for older Windows)",
+            "note": "Epson offers none for Windows 10 or 11. Version 3.04 has been seen to run on Windows 11."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V10",
+      "file": "scanners/epson/perfection-v10.md",
+      "film": [],
+      "group": {
+        "key": "v100",
+        "name": "Epson Perfection V10 / V100"
+      },
+      "infrared": false,
+      "key": "v10",
+      "kind": "flatbed",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V10",
+      "name_tokens": [
+        "V10",
+        "GT-S600"
+      ],
+      "other_names": [
+        "GT-S600"
+      ],
+      "sources": [
+        "Epson's guide to the V10 (film is for the V100 Photo only): https://support.epson-europe.com/onlineguides/en/perfv10/html/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:012d"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V100",
+      "file": "scanners/epson/perfection-v100-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "v100",
+        "name": "Epson Perfection V10 / V100"
+      },
+      "infrared": false,
+      "key": "v100",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V100 Photo",
+      "name_tokens": [
+        "V100",
+        "GT-F650",
+        "F650"
+      ],
+      "optical_dpi": 3200,
+      "other_names": [
+        "GT-F650"
+      ],
+      "sources": [
+        "Epson's specifications: https://www.epson.com.au/products/scanner/perfectionv100photo_Specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:012d"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 3200,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V200",
+      "file": "scanners/epson/perfection-v200.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "v200",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V200",
+      "name_tokens": [
+        "V200",
+        "GT-F670"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F670"
+      ],
+      "sources": [
+        "Epson's announcement of the V200, as printed by CreativePro: https://creativepro.com/?p=121835",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:012e"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V30",
+      "file": "scanners/epson/perfection-v30.md",
+      "film": [],
+      "group": {
+        "key": "v300",
+        "name": "Epson Perfection V30 / V300"
+      },
+      "infrared": false,
+      "key": "v30",
+      "kind": "flatbed",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V30",
+      "name_tokens": [
+        "V30",
+        "GT-S620"
+      ],
+      "other_names": [
+        "GT-S620"
+      ],
+      "sources": [
+        "Epson's specifications for the V30 and V300: https://files.support.epson.com/htmldocs/prv30ph/prv30phug/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0131"
+      ],
+      "windows": {
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection V300",
+      "file": "scanners/epson/perfection-v300.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "v300",
+        "name": "Epson Perfection V30 / V300"
+      },
+      "infrared": false,
+      "key": "v300",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V300",
+      "name_tokens": [
+        "V300",
+        "GT-F720",
+        "F720"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F720"
+      ],
+      "sources": [
+        "Epson's specifications for the V30 and V300: https://files.support.epson.com/htmldocs/prv30ph/prv30phug/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0131"
+      ],
+      "windows": {
+        "max_dpi": 4800,
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection V33",
+      "file": "scanners/epson/perfection-v33.md",
+      "film": [],
+      "group": {
+        "key": "v330",
+        "name": "Epson Perfection V33 / V330"
+      },
+      "infrared": false,
+      "key": "v33",
+      "kind": "flatbed",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V33",
+      "name_tokens": [
+        "V33",
+        "GT-S630"
+      ],
+      "other_names": [
+        "GT-S630"
+      ],
+      "sources": [
+        "Epson's specifications for the V33 and V330: https://files.support.epson.com/htmldocs/prv33_/prv33_ug/html/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0142"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V330",
+      "file": "scanners/epson/perfection-v330.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "group": {
+        "key": "v330",
+        "name": "Epson Perfection V33 / V330"
+      },
+      "infrared": false,
+      "key": "v330",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V330",
+      "name_tokens": [
+        "V330",
+        "GT-F730",
+        "F730"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F730"
+      ],
+      "sources": [
+        "Epson's specifications: https://files.support.epson.com/htmldocs/prv33_/prv33_ug/html/specs_2.htm",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:0142"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V350",
+      "file": "scanners/epson/perfection-v350-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "infrared": false,
+      "key": "v350",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V350 Photo",
+      "name_tokens": [
+        "V350",
+        "GT-F700"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F700"
+      ],
+      "sources": [
+        "Epson's specifications: https://epson.com.au/products/scanner/perfectionv350photo_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:012f"
+      ],
+      "windows": {
+        "max_dpi": 4800,
+        "our_driver": false
+      }
+    },
+    {
+      "display_name": "Epson Perfection V37",
+      "file": "scanners/epson/perfection-v37.md",
+      "film": [],
+      "group": {
+        "key": "v370",
+        "name": "Epson Perfection V37 / V370"
+      },
+      "infrared": false,
+      "key": "v37",
+      "kind": "flatbed",
+      "mac": {
+        "interface": "Image Capture",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V37",
+      "name_tokens": [
+        "V37",
+        "GT-S640"
+      ],
+      "other_names": [
+        "GT-S640"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:014a"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V370",
+      "file": "scanners/epson/perfection-v370.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides"
+      ],
+      "film_area": {
+        "height_in": 9.62,
+        "width_in": 1.3
+      },
+      "group": {
+        "key": "v370",
+        "name": "Epson Perfection V37 / V370"
+      },
+      "infrared": false,
+      "key": "v370",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V370",
+      "name_tokens": [
+        "V370",
+        "GT-F740",
+        "F740"
+      ],
+      "optical_dpi": 4800,
+      "other_names": [
+        "GT-F740"
+      ],
+      "sources": [
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table"
+      ],
+      "usb_ids": [
+        "04b8:014a"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 4800,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V500",
+      "file": "scanners/epson/perfection-v500-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "infrared": true,
+      "key": "v500",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V500 Photo",
+      "name_tokens": [
+        "V500",
+        "GT-X770"
+      ],
+      "optical_dpi": 6400,
+      "other_names": [
+        "GT-X770"
+      ],
+      "sources": [
+        "Epson's specifications: https://www.epson.com.au/products/scanner/perfectionv500photo_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0130"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan",
+            "note": "Epson offers it; whether it still installs on Windows 11 is not confirmed."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V550",
+      "file": "scanners/epson/perfection-v550-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120"
+      ],
+      "film_area": {
+        "height_in": 9.54,
+        "width_in": 2.7
+      },
+      "infrared": true,
+      "key": "v550",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V550 Photo",
+      "name_tokens": [
+        "V550"
+      ],
+      "optical_dpi": 6400,
+      "sources": [
+        "Epson's specifications: https://epson.com.au/products/scanner/PerfectionV550Photo_specs.asp",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:013b"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
       "display_name": "Epson Perfection V600",
       "file": "scanners/epson/perfection-v600-photo.md",
       "film": [
@@ -151,6 +2345,278 @@
         "timeouts": {
           "cancel_seconds": 180
         }
+      }
+    },
+    {
+      "display_name": "Epson Perfection V700",
+      "file": "scanners/epson/perfection-v700-photo.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 9.72,
+        "width_in": 5.87
+      },
+      "group": {
+        "key": "v700",
+        "name": "Epson Perfection V700 / V750 Pro"
+      },
+      "infrared": true,
+      "key": "v700",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V700 Photo",
+      "name_tokens": [
+        "V700",
+        "GT-X900"
+      ],
+      "optical_dpi": 6400,
+      "other_names": [
+        "GT-X900"
+      ],
+      "sources": [
+        "Epson's specifications: https://www.epson.co.nz/products/scanner/perfectionv700photo_specs.asp",
+        "Epson's specifications: https://files.support.epson.com/pdf/prv7ph/prv7phspec.pdf",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:012c"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V750 Pro",
+      "file": "scanners/epson/perfection-v750-pro.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 9.72,
+        "width_in": 5.87
+      },
+      "group": {
+        "key": "v700",
+        "name": "Epson Perfection V700 / V750 Pro"
+      },
+      "infrared": true,
+      "key": "v750",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V750 Pro",
+      "name_tokens": [
+        "V750"
+      ],
+      "optical_dpi": 6400,
+      "sources": [
+        "Epson's specifications for its twin, the V700: https://www.epson.co.nz/products/scanner/perfectionv700photo_specs.asp",
+        "Epson's specifications: https://files.support.epson.com/pdf/prv7ph/prv7phspec.pdf",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:012c"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V800",
+      "file": "scanners/epson/perfection-v800.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 9.74,
+        "width_in": 5.9
+      },
+      "group": {
+        "key": "v800",
+        "name": "Epson Perfection V800 / V850 Pro"
+      },
+      "infrared": true,
+      "key": "v800",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V800",
+      "name_tokens": [
+        "V800"
+      ],
+      "optical_dpi": 6400,
+      "sources": [
+        "Epson's page for its twin, the V850 Pro: https://epson.com/For-Work/Scanners/Photo-and-Graphics/Epson-Perfection-V850-Pro-Scanner/p/B11B224201",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0151"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan"
+          },
+          {
+            "infrared": false,
+            "name": "Epson Scan 2",
+            "note": "Epson Scan 2 has no Digital ICE."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      }
+    },
+    {
+      "display_name": "Epson Perfection V850 Pro",
+      "file": "scanners/epson/perfection-v850-pro.md",
+      "film": [
+        "35 mm strips",
+        "35 mm slides",
+        "120",
+        "4x5"
+      ],
+      "film_area": {
+        "height_in": 9.74,
+        "width_in": 5.9
+      },
+      "group": {
+        "key": "v800",
+        "name": "Epson Perfection V800 / V850 Pro"
+      },
+      "infrared": true,
+      "key": "v850",
+      "kind": "flatbed with a film unit",
+      "mac": {
+        "interface": "Image Capture",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": false,
+            "name": "ICA Scanner Driver",
+            "version": "5.8.23"
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
+      },
+      "maker": "Epson",
+      "model": "Perfection V850 Pro",
+      "name_tokens": [
+        "V850",
+        "GT-X980"
+      ],
+      "optical_dpi": 6400,
+      "other_names": [
+        "GT-X980"
+      ],
+      "sources": [
+        "Epson's product page: https://epson.com/For-Work/Scanners/Photo-and-Graphics/Epson-Perfection-V850-Pro-Scanner/p/B11B224201",
+        "The model list in Epson's Image Capture driver 5.8.23 (USB id, names, film units)",
+        "Epson's support pages, user guides and brochures, read on 2026-11-25 and 26 (which Epson software each model has)",
+        "Hamrick's VueScan page for this model (film and infrared)",
+        "Timeline Negative Scanner's model table",
+        "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
+      ],
+      "usb_ids": [
+        "04b8:0151"
+      ],
+      "windows": {
+        "interface": "TWAIN",
+        "max_dpi": 6400,
+        "needs": [
+          {
+            "infrared": true,
+            "name": "Epson Scan"
+          },
+          {
+            "infrared": false,
+            "name": "Epson Scan 2",
+            "note": "Epson Scan 2 has no Digital ICE."
+          }
+        ],
+        "our_driver": false,
+        "route": "maker's driver"
       }
     }
   ]

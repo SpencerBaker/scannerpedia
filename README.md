@@ -11,7 +11,53 @@ It starts with the Epson Perfection V600 Photo. More scanners are added by the p
 <!-- scanners:start -->
 | Maker | Model | Mac | Windows | Film | Infrared | Our driver | Tested |
 |---|---|---|---|---|---|---|---|
+| Epson | [Expression 10000XL](scanners/epson/expression-10000xl.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 11000XL](scanners/epson/expression-11000xl.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 12000XL](scanners/epson/expression-12000xl.md) | maker's driver (Image Capture), Epson Scan 2 | maker's driver (TWAIN), Epson Scan 2 | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 13000XL](scanners/epson/expression-13000xl.md) | maker's driver (Image Capture), Epson Scan 2 | maker's driver (TWAIN), Epson Scan 2 | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 1600](scanners/epson/expression-1600.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 1640XL](scanners/epson/expression-1640xl.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Expression 1680](scanners/epson/expression-1680.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [F-3200](scanners/epson/f-3200.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120 | no | no | Not yet tested |
+| Epson | [GT-X830](scanners/epson/gt-x830.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120 | yes | no | Not yet tested |
+| Epson | [GT-X970](scanners/epson/gt-x970.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection 1200](scanners/epson/perfection-1200.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1240](scanners/epson/perfection-1240.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1250](scanners/epson/perfection-1250.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1260](scanners/epson/perfection-1260.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1640](scanners/epson/perfection-1640.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1650](scanners/epson/perfection-1650.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1660](scanners/epson/perfection-1660.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 1670](scanners/epson/perfection-1670.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 2400](scanners/epson/perfection-2400.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 2450](scanners/epson/perfection-2450.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Perfection 2480](scanners/epson/perfection-2480.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 2580](scanners/epson/perfection-2580.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 3170 Photo](scanners/epson/perfection-3170-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120 | no | no | Not yet tested |
+| Epson | [Perfection 3200](scanners/epson/perfection-3200.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | no | no | Not yet tested |
+| Epson | [Perfection 3490](scanners/epson/perfection-3490.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 3590](scanners/epson/perfection-3590.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection 4180](scanners/epson/perfection-4180.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120 | no | no | Not yet tested |
+| Epson | [Perfection 4490 Photo](scanners/epson/perfection-4490-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | Not yet tested |
+| Epson | [Perfection 4870](scanners/epson/perfection-4870.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection 4990](scanners/epson/perfection-4990.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan (made for older Windows) | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection V10](scanners/epson/perfection-v10.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | no | no | no | Not yet tested |
+| Epson | [Perfection V100 Photo](scanners/epson/perfection-v100-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V200](scanners/epson/perfection-v200.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V30](scanners/epson/perfection-v30.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | no | no | no | Not yet tested |
+| Epson | [Perfection V300](scanners/epson/perfection-v300.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V33](scanners/epson/perfection-v33.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | no | no | no | Not yet tested |
+| Epson | [Perfection V330](scanners/epson/perfection-v330.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V350 Photo](scanners/epson/perfection-v350-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | not known | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V37](scanners/epson/perfection-v37.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | no | no | no | Not yet tested |
+| Epson | [Perfection V370](scanners/epson/perfection-v370.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides | no | no | Not yet tested |
+| Epson | [Perfection V500 Photo](scanners/epson/perfection-v500-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | Not yet tested |
+| Epson | [Perfection V550 Photo](scanners/epson/perfection-v550-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | Not yet tested |
 | Epson | [Perfection V600 Photo](scanners/epson/perfection-v600-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120 | yes | no | yes, Mac and Windows |
+| Epson | [Perfection V700 Photo](scanners/epson/perfection-v700-photo.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection V750 Pro](scanners/epson/perfection-v750-pro.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection V800](scanners/epson/perfection-v800.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
+| Epson | [Perfection V850 Pro](scanners/epson/perfection-v850-pro.md) | maker's driver (Image Capture), ICA Scanner Driver | maker's driver (TWAIN), Epson Scan | 35 mm strips, 35 mm slides, 120, 4x5 | yes | no | Not yet tested |
 <!-- scanners:end -->
 
 "Maker's driver" means the scanner runs through software from its maker, which you install from the maker's
