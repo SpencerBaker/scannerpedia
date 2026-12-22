@@ -21,10 +21,17 @@ optical_dpi: 4800                     # the maker's stated optical resolution
 mac:
   route: maker's driver               # maker's driver, our driver, built into the system, or none known
   interface: Image Capture            # Image Capture, TWAIN, WIA, eSCL or USB
+  built_in:                           # only when route is "built into the system": the system's own drivers;
+                                      #   the first is the one to choose
+    - name: AirScan                   # exactly the name its page gives
+      page: software/apple/airscan.md # its page under software/
+      note: One short sentence, if needed.
   needs:                              # the maker's software; one is enough, the first is the one to choose
-    - name: ICA Scanner Driver
+    - name: ICA Scanner Driver        # exactly the name its page gives
+      page: software/epson/ica-scanner-driver.md   # required: its page under software/ (none yet? add one
+                                      #   from TEMPLATE_SOFTWARE.md)
       version: "0.0.0"                # the version you used, in quotes
-      link: https://example.com/support-page   # the maker's page for it; https only
+      link: https://example.com/support-page   # the maker's page for it, for this model; https only
       infrared: no                    # yes if this software offers infrared dust removal
       note: One short sentence, if needed.
   our_driver: no                      # no, or the family name of our driver in drivers/<name>/
@@ -50,6 +57,8 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan
+      page: software/epson/epson-scan.md
+      made_for: older Windows         # only when the maker does not offer it for the current versions
       link: https://example.com/support-page
   our_driver: no
 
@@ -76,4 +85,6 @@ One or two sentences: what kind of scanner it is, what film it takes, and whethe
 
 ## Known problems
 
-- One short paragraph per problem: what happens, and what to do about it.
+- One short paragraph per problem: what happens, and what to do about it. When the problem is on the software's page,
+  say only what happens, in one sentence, and what is particular to this model, and link to that page's "Known
+  problems".

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SpencerBaker/scannerpedia/blob/main/software.schema.json",
+  "title": "Scannerpedia software file header",
+  "description": "The header (YAML front matter) at the top of every file under software/: one file for each driver or scanning program that is not ours. The maker, the name, the sources and at least one system are required; everything else is optional. tools/check.py checks every file against this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["maker", "name", "sources"],
+  "anyOf": [{"required": ["mac"]}, {"required": ["windows"]}],
+  "properties": {
+    "maker": {
+      "description": "The company that makes the software, as it writes its own name. Sets the folder: software/<maker>/.",
+      "type": "string", "minLength": 1, "maxLength": 40
+    },
+    "name": {
+      "description": "The software's name as its maker writes it. Sets the file name: software/<maker>/<name>.md, lowercase with hyphens.",
+      "type": "string", "minLength": 1, "maxLength": 80
+    },
+    "other_names": {
+      "description": "Other ways the same software is named.",
+      "type": "array", "maxItems": 20, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 80}
+    },
+    "built_in": {
+      "description": "yes when the software is part of the system and there is nothing to install. Leave the line out otherwise.",
+      "const": true
+    },
+    "mac": {"$ref": "#/$defs/system"},
+    "windows": {"$ref": "#/$defs/system"},
+    "sources": {
+      "description": "Where each fact came from: a maker's page (as a link), a program's own model list, or a tested scanner. Never a person's name.",
+      "type": "array", "minItems": 1, "maxItems": 30,
+      "items": {"type": "string", "minLength": 1, "maxLength": 300}
+    }
+  },
+  "$defs": {
+    "link": {
+      "type": "string", "maxLength": 300, "pattern": "^https://[^\\s]+$"
+    },
+    "system": {
+      "description": "A block means the software exists for this system (a Mac, or Windows). It may be empty: {}.",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "interface": {
+          "description": "The system's scanning interface another program uses to reach a scanner through this software.",
+          "type": "string", "enum": ["Image Capture", "TWAIN", "WIA", "eSCL", "USB"]
+        },
+        "link": {"description": "The maker's page for the software as a whole, never a page for one model.", "$ref": "#/$defs/link"},
+        "note": {"description": "One short sentence.", "type": "string", "minLength": 1, "maxLength": 200}
+      }
+    }
+  }
+}

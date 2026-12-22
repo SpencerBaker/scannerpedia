@@ -11,14 +11,23 @@ optical_dpi: 600
 mac:
   needs:
     - name: HP Smart
+      page: software/hp/hp-smart.md
       link: https://www.hp.com/support/ljM139MFP
       note: HP's app for printing and scanning, for macOS 10.14 and later, also in the Mac App Store.
     - name: HP Easy Scan
+      page: software/hp/hp-easy-scan.md
       link: https://www.hp.com/support/ljM139MFP
   our_driver: no
 windows:
   route: built into the system
   interface: WIA
+  built_in:
+    - name: eSCL driver
+      page: software/microsoft/escl-driver.md
+      note: In one user's report, 600 DPI colour scans worked through it.
+    - name: WSD Scan Device
+      page: software/microsoft/wsd-scan-device.md
+      note: In one user's report, it offered 75, 150 and 300 DPI only.
   our_driver: no
   max_dpi: 600
   tested:

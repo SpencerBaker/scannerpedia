@@ -29,6 +29,10 @@ the two can differ for a while.
   family beside a plain description of the family's protocol. They will speak the same JSON lines, so
   `PROTOCOL.md` and the example will cover them too.
 
+A driver of our own is the third kind of shared driver, beside the makers' software and the drivers built into the
+system, which have their pages under `software/`. Its folder, `drivers/<family>/`, is its page, and scanner pages
+point to it with `our_driver`.
+
 ## Build and run
 
 Needs the Xcode command line tools (`xcode-select --install`) to build, and the scanner maker's Image Capture

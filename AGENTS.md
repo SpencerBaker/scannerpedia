@@ -63,6 +63,10 @@ Search `scanners/` for the USB id (for example `grep -ril '04b8:013a' scanners`)
 add to that page instead of starting a new one. Some makers give several models one USB id: those pages share a
 `group` line, and a new model with the same id joins that group.
 
+Then look for its software. Each driver or scanning program that is not ours has one page under `software/` (for
+example `software/epson/epson-scan.md`; `ls software/*` shows them all). Note the path of each one this scanner uses.
+If there is no page for one of them, you add it in step 4.
+
 ## 3. Ask the person
 
 - What do they scan with today (which program), and does it work?
@@ -78,11 +82,33 @@ Copy `TEMPLATE.md` to `scanners/<maker>/<model>.md`, lowercase, with hyphens for
 you know and delete every line you have no fact for. Only `maker`, `model`, `usb_ids`, `kind` and `sources` are
 required. `schema.json` has every field and its limits.
 
+- Point to the software's page. Every entry under `needs` has a `page`, such as `software/epson/epson-scan.md`, and
+  its `name` is exactly the name that page gives. Keep the version you saw and the link to the maker's page for this
+  model on the scanner's page. A driver built into the system goes under `built_in` in the same way, and only when
+  `route` is `built into the system`.
+- If the software has no page yet, copy `TEMPLATE_SOFTWARE.md` to `software/<maker>/<name>.md`, where the maker is
+  who makes the software, and fill it in from what you know and have a source for. `software.schema.json` has its
+  fields. Leave the list under "Scanners that use it" empty: the check builds it.
+
 - Add a `tested` line for what the person tried, with `source: contributor`, the program and its version, the
   system and its version, and today's date.
 - Write the three sections, **On a Mac**, **On Windows** and **Known problems**, as short numbered steps a
   person who is not technical can follow. Follow `scanners/epson/perfection-v600-photo.md`. Where you know
   nothing for one system, say so in one line.
+
+### Where a fact goes
+
+- A problem or fact seen with one model stays on that model's page.
+- It is written once, on the software's page, when it has been seen with two or more models that use that software,
+  or when the software's maker states it for the software as a whole (give the link).
+- Each affected scanner page then keeps one short entry under "Known problems": what happens, in one sentence; what
+  is particular to this model (which versions it was seen with, whether a fix has been confirmed on this model); and
+  a link to the software page's "Known problems".
+
+So before you write a problem down, read "Known problems" on the software's page. If the problem is there, add this
+model and its versions to that entry and write the short entry on the scanner's page. If another scanner's page has
+it and the software's page does not, move it to the software's page and shorten it on both. Lose no fact when you
+move one.
 
 ## 5. Run the check
 
@@ -95,8 +121,9 @@ python3 -m venv .venv
 .venv/bin/python tools/check.py
 ```
 
-Fix every problem it names. It also rebuilds `scanners.json` and the table in `README.md`: commit those too. If
-the person does not want anything installed, skip this step: the same check runs on the pull request.
+Fix every problem it names. It also rebuilds `scanners.json`, the two tables in `README.md` and the list of scanners
+in each software page: commit those too. If the person does not want anything installed, skip this step: the same
+check runs on the pull request.
 
 ## 6. Open a pull request
 

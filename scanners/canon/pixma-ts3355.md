@@ -11,8 +11,13 @@ optical_dpi: 600
 mac:
   route: built into the system
   interface: Image Capture
+  built_in:
+    - name: AirScan
+      page: software/apple/airscan.md
+      note: It served this printer in one user's report.
   needs:
     - name: IJ Scan Utility Lite
+      page: software/canon/ij-scan-utility-lite.md
       link: https://www.canon-europe.com/support/consumer/products/printers/pixma/ts-series/pixma-ts3355.html
       note: Canon's scanning program for the Mac. Other programs reach the scanner through macOS's own driver.
   our_driver: no
@@ -21,6 +26,7 @@ windows:
   interface: TWAIN
   needs:
     - name: MP Drivers
+      page: software/canon/mp-drivers.md
       link: https://www.canon-europe.com/support/consumer/products/printers/pixma/ts-series/pixma-ts3355.html
       note: Canon's driver package. Its scanner drivers are ScanGear (TWAIN) and a WIA driver; IJ Scan Utility is its scanning program.
   our_driver: no

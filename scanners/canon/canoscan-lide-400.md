@@ -14,6 +14,7 @@ mac:
   interface: Image Capture
   needs:
     - name: IJ Scan Utility Lite
+      page: software/canon/ij-scan-utility-lite.md
       link: https://ij.manual.canon/ij/webmanual/WebPortal/PTL/ptl-setup.html?lng=en&type=setup&mdl=LiDE+400&area=us&os=m
       note: Canon's scanning program for the Mac. Canon's guide says other programs scan with it through AirPrint, which is built into macOS.
   our_driver: no
@@ -22,6 +23,7 @@ windows:
   interface: TWAIN
   needs:
     - name: ScanGear
+      page: software/canon/scangear.md
       link: https://ij.manual.canon/ij/webmanual/WebPortal/PTL/ptl-setup.html?lng=en&type=setup&mdl=LiDE+400&area=us&os=m
       note: Canon's TWAIN driver, used by Canon's IJ Scan Utility. Canon's WIA driver, used by other programs, stops at 600 DPI.
   our_driver: no

@@ -18,15 +18,21 @@ sys.path.insert(0, str(REPO / 'tools'))
 import check  # noqa: E402
 
 V600 = 'scanners/epson/perfection-v600-photo.md'
+TS3355 = 'scanners/canon/pixma-ts3355.md'
+EPSON_SCAN = 'software/epson/epson-scan.md'
+ICA = 'software/epson/ica-scanner-driver.md'
+AIRSCAN = 'software/apple/airscan.md'
+ICA_ENTRY = '    - name: ICA Scanner Driver\n      page: software/epson/ica-scanner-driver.md\n'
 
 
 class CheckTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
-        for name in ('schema.json', 'README.md', 'scanners.json', 'TEMPLATE.md'):
+        for name in ('schema.json', 'software.schema.json', 'README.md', 'scanners.json', 'TEMPLATE.md', 'TEMPLATE_SOFTWARE.md'):
             shutil.copy2(REPO / name, self.root / name)
         shutil.copytree(REPO / 'scanners', self.root / 'scanners')
+        shutil.copytree(REPO / 'software', self.root / 'software')
         # The connector files the pages name (a page's connector path must exist).
         bridge = self.root / 'drivers/connectors/mac/ica_bridge.m'
         bridge.parent.mkdir(parents=True)
@@ -53,6 +59,17 @@ class CheckTest(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text('---\n' + header.strip() + '\n---\n\n' + body, encoding='utf-8')
 
+    def add_software(self, rel, header, title, headings=check.SOFTWARE_HEADINGS):
+        path = self.root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        body = '\n\n'.join([f'# {title}', *(f'{h}\n\nx' for h in headings), check.TABLE_START, check.TABLE_END])
+        path.write_text('---\n' + header.strip() + '\n---\n\n' + body + '\n', encoding='utf-8')
+
+    def add_acme_scanner(self, needs):
+        """A scanner whose Mac block has this needs entry."""
+        self.add_scanner('scanners/acme/film-one.md', 'maker: Acme\nmodel: Film One\nusb_ids: []\nkind: film scanner\n'
+                         f"sources: [x]\nmac:\n  route: maker's driver\n  needs:\n    - {needs}")
+
     def assert_refused(self, *phrases):
         code, output = self.run_check('--check')
         self.assertEqual(code, 1, output)
@@ -67,13 +84,17 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
 
     def test_the_template_is_a_valid_header(self):
-        validator = Draft202012Validator(json.loads((REPO / 'schema.json').read_text(encoding='utf-8')))
-        head, _ = check.split_file((REPO / 'TEMPLATE.md').read_text(encoding='utf-8'))
-        errors = [check._plain(e) for e in validator.iter_errors(yaml.load(head, Loader=check._Loader))]
-        self.assertEqual(errors, [])
+        for schema, template in (('schema.json', 'TEMPLATE.md'), ('software.schema.json', 'TEMPLATE_SOFTWARE.md')):
+            with self.subTest(template):
+                validator = Draft202012Validator(json.loads((REPO / schema).read_text(encoding='utf-8')))
+                head, _ = check.split_file((REPO / template).read_text(encoding='utf-8'))
+                errors = [check._plain(e) for e in validator.iter_errors(yaml.load(head, Loader=check._Loader))]
+                self.assertEqual(errors, [])
 
     def test_the_schema_is_a_valid_draft_2020_12_schema(self):
-        Draft202012Validator.check_schema(json.loads((REPO / 'schema.json').read_text(encoding='utf-8')))
+        for schema in ('schema.json', 'software.schema.json'):
+            with self.subTest(schema):
+                Draft202012Validator.check_schema(json.loads((REPO / schema).read_text(encoding='utf-8')))
 
     # Refusals
 
@@ -216,6 +237,137 @@ class CheckTest(unittest.TestCase):
         code, _ = self.run_check()
         self.assertEqual(code, 1)
         self.assertEqual(((self.root / 'scanners.json').read_bytes(), (self.root / 'README.md').read_bytes()), before)
+
+    # Pointers from scanner pages to software pages
+
+    def test_a_needs_entry_without_a_page_is_refused(self):
+        self.edit(V600, ICA_ENTRY, '    - name: ICA Scanner Driver\n')
+        self.assert_refused(V600, 'mac > needs > 0', 'required field "page" is missing')
+
+    def test_a_page_that_does_not_exist_is_refused(self):
+        self.edit(V600, 'page: software/epson/ica-scanner-driver.md', 'page: software/epson/no-such-driver.md')
+        self.assert_refused(V600, 'mac > needs > 0 > page', 'software/epson/no-such-driver.md does not exist')
+
+    def test_a_page_outside_the_software_folder_is_refused(self):
+        self.edit(V600, 'page: software/epson/ica-scanner-driver.md', 'page: ../software/epson/ica-scanner-driver.md')
+        self.assert_refused(V600, 'mac > needs > 0 > page', 'must be the path of a page under software/')
+
+    def test_a_name_that_differs_from_the_software_page_is_refused(self):
+        self.edit(V600, ICA_ENTRY, ICA_ENTRY.replace('ICA Scanner Driver', 'ICA scanner driver'))
+        self.assert_refused(V600, 'mac > needs > 0 > name', '"ICA Scanner Driver"', 'Write it exactly')
+
+    def test_software_without_a_block_for_the_system_is_refused(self):
+        self.edit(V600, ICA_ENTRY, '    - name: Epson Scan\n      page: software/epson/epson-scan.md\n')
+        self.assert_refused(V600, 'mac > needs > 0 > page', f'{EPSON_SCAN} has no "mac" block', 'a Mac')
+
+    def test_a_built_in_page_under_needs_is_refused(self):
+        self.edit(V600, ICA_ENTRY, f'    - name: AirScan\n      page: {AIRSCAN}\n')
+        self.assert_refused(V600, 'mac > needs > 0 > page', 'is built into the system', 'Put it under "built_in"')
+
+    def test_a_built_in_entry_for_software_to_install_is_refused(self):
+        self.edit(TS3355, f'    - name: AirScan\n      page: {AIRSCAN}\n', ICA_ENTRY)
+        self.assert_refused(TS3355, 'mac > built_in > 0 > page', 'is not marked "built_in: yes"')
+
+    def test_built_in_on_another_route_is_refused(self):
+        self.edit(TS3355, 'route: built into the system', "route: maker's driver")
+        self.assert_refused(TS3355, 'mac > built_in', 'only when "route" is "built into the system"')
+
+    def test_built_in_without_a_route_is_refused(self):
+        self.edit(TS3355, '  route: built into the system\n', '')
+        self.assert_refused(TS3355, 'mac > built_in', 'only when "route" is "built into the system"')
+
+    # Software pages
+
+    def test_a_software_page_in_the_wrong_folder_is_refused(self):
+        (self.root / 'software/acme').mkdir()
+        (self.root / ICA).rename(self.root / 'software/acme/ica-scanner-driver.md')
+        self.assert_refused('software/acme/ica-scanner-driver.md', f'belong in {ICA}')
+
+    def test_a_software_page_with_the_wrong_file_name_is_refused(self):
+        (self.root / ICA).rename(self.root / 'software/epson/ica.md')
+        self.assert_refused('software/epson/ica.md', f'belong in {ICA}')
+
+    def test_a_software_page_with_wrong_headings_is_refused(self):
+        self.edit(ICA, '## What it is', '## About')
+        self.assert_refused(ICA, 'missing "## What it is"', 'not allowed "## About"')
+
+    def test_a_software_page_with_the_wrong_title_is_refused(self):
+        self.edit(ICA, '# Epson ICA Scanner Driver\n', '# ICA Scanner Driver\n')
+        self.assert_refused(ICA, 'one title, "# Epson ICA Scanner Driver"')
+
+    def test_a_software_page_for_no_system_is_refused(self):
+        self.edit(ICA, 'mac:\n  interface: Image Capture\n', '')
+        self.assert_refused(ICA, 'needs a "mac" block, a "windows" block or both')
+
+    def test_built_in_no_on_a_software_page_is_refused(self):
+        self.edit(ICA, 'name: ICA Scanner Driver\n', 'name: ICA Scanner Driver\nbuilt_in: no\n')
+        self.assert_refused(ICA, 'field "built_in": must be yes')
+
+    def test_a_software_page_without_its_list_markers_is_refused(self):
+        self.edit(ICA, check.TABLE_END, '')
+        self.assert_refused(ICA, f'needs one {check.TABLE_START} line')
+
+    def test_a_software_page_nobody_points_to_is_refused(self):
+        self.add_software('software/acme/lonely.md', 'maker: Acme\nname: Lonely\nmac: {}\nsources: [x]', 'Acme Lonely')
+        self.assert_refused('software/acme/lonely.md', 'no scanner page points to this page')
+
+    def test_two_software_pages_with_one_maker_and_name_are_refused(self):
+        # The path rule keeps two files apart on disk; this catches the same maker and name in any case.
+        used = {'mac': [{}]}
+        errors = check.check_software({'a.md': {'maker': 'Epson', 'name': 'X'}, 'b.md': {'maker': 'EPSON', 'name': 'x'}},
+                                      {'a.md': used, 'b.md': used})
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn('already in a.md', errors[0])
+
+    def test_an_out_of_date_list_fails_the_check_and_a_plain_run_rewrites_it(self):
+        good = (self.root / ICA).read_bytes()
+        self.edit(ICA, '- [Epson Perfection V600 Photo](../../scanners/epson/perfection-v600-photo.md)\n', '')
+        stale = (self.root / ICA).read_bytes()
+        self.assert_refused(f'{ICA} is out of date')
+        self.assertEqual((self.root / ICA).read_bytes(), stale)
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn(f'Wrote {ICA}.', output)
+        self.assertEqual((self.root / ICA).read_bytes(), good)
+        self.assertEqual(self.run_check('--check')[0], 0)
+
+    def test_a_new_scanner_joins_the_list_and_the_software_table(self):
+        self.add_software('software/acme/acme-scan.md', 'maker: Acme\nname: Acme Scan\nmac: {interface: TWAIN}\n'
+                          'windows: {}\nsources: [x]', 'Acme Scan')
+        self.add_acme_scanner('{name: Acme Scan, page: software/acme/acme-scan.md}')
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        self.assertIn('On a Mac:\n\n- [Acme Film One](../../scanners/acme/film-one.md)\n\n<!-- scanners:end -->',
+                      (self.root / 'software/acme/acme-scan.md').read_text(encoding='utf-8'))
+        self.assertIn('| Acme | [Acme Scan](software/acme/acme-scan.md) | TWAIN | yes | no | 1 |',
+                      (self.root / 'README.md').read_text(encoding='utf-8'))
+
+    def test_scanners_json_lists_the_software_sorted_by_file(self):
+        self.run_check()
+        data = json.loads((self.root / 'scanners.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['format'], 1)
+        files = [s['file'] for s in data['software']]
+        self.assertEqual(files, sorted(p.relative_to(self.root).as_posix() for p in (self.root / 'software').rglob('*.md')))
+        epson_scan = data['software'][files.index(EPSON_SCAN)]
+        self.assertEqual((epson_scan['maker'], epson_scan['name']), ('Epson', 'Epson Scan'))
+        for scanner in data['scanners']:
+            for key in ('mac', 'windows'):
+                for field in ('needs', 'built_in'):
+                    for entry in scanner.get(key, {}).get(field, []):
+                        self.assertIn(entry['page'], files)
+
+    def test_the_table_says_which_systems_the_software_is_made_for(self):
+        self.edit(V600, '      page: software/epson/epson-scan.md\n',
+                  '      page: software/epson/epson-scan.md\n      made_for: older Windows\n')
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+        readme = (self.root / 'README.md').read_text(encoding='utf-8')
+        row = next(line for line in readme.splitlines() if '[Perfection V600 Photo]' in line)
+        self.assertEqual(row.split('|')[4].strip(), "maker's driver (TWAIN), Epson Scan (made for older Windows)")
+
+    def test_check_mode_fails_when_the_software_table_is_stale(self):
+        self.edit('README.md', '| TWAIN | no | 28 |', '| TWAIN | no | 27 |')
+        self.assert_refused('README.md is out of date')
 
     # Output
 

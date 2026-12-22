@@ -16,6 +16,7 @@ mac:
   interface: Image Capture
   needs:
     - name: ICA Scanner Driver
+      page: software/epson/ica-scanner-driver.md
       version: "5.8.23"
       infrared: no
   our_driver: no
@@ -24,7 +25,9 @@ windows:
   route: maker's driver
   interface: TWAIN
   needs:
-    - name: "Epson Scan (made for older Windows)"
+    - name: Epson Scan
+      page: software/epson/epson-scan.md
+      made_for: older Windows
       infrared: no
       note: "Epson offers none for Windows 10 or 11."
   our_driver: no
@@ -75,4 +78,5 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
 ## Known problems
 
 - **Windows 10 and 11: Epson offers no driver.** Scan with other scanning software, such as VueScan or SilverFast,
-  or use a Mac.
+  or use a Mac. The same is true of other older Epson scanners: see
+  [Epson Scan's known problems](../../software/epson/epson-scan.md#known-problems).

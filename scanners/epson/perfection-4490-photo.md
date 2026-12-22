@@ -15,6 +15,7 @@ mac:
   interface: Image Capture
   needs:
     - name: ICA Scanner Driver
+      page: software/epson/ica-scanner-driver.md
       version: "5.8.23"
       infrared: no
   our_driver: no
@@ -24,6 +25,7 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan
+      page: software/epson/epson-scan.md
       version: "3.24"
       infrared: yes
       note: "Epson offers it. Version 3.24 has been seen running with this scanner on Windows 11."
@@ -97,9 +99,7 @@ documents and drivers.
 
 ## Known problems
 
-- **Windows: Timeline Negative Scanner 0.20.17 stops at every Preview.** With Epson Scan 3.24 on Windows 11, each
-  Preview stopped with the message that the Epson driver did not report Digital ICE capability operations, even
-  with dust removal off. The app asks the driver about its Digital ICE switch before every scan, and this driver
-  gave no answer. The 4990 had the same stop. Timeline Negative Scanner 0.20.20 and later go on scanning without
-  that answer: the reported Preview, replayed against 0.20.20, passes, but no 4490 has confirmed it yet. In December
-  2026 the version on the app's download page for Windows was still 0.20.17.
+- **Windows: Timeline Negative Scanner 0.20.17 stops at every Preview.** With Epson Scan 3.24 on Windows 11, Epson's
+  driver did not answer the app's question about Digital ICE. Timeline Negative Scanner 0.20.20 and later go on
+  scanning without that answer: the reported Preview, replayed against 0.20.20, passes, but no 4490 has confirmed it
+  yet. The 4990 had the same stop: see [Epson Scan's known problems](../../software/epson/epson-scan.md#known-problems).

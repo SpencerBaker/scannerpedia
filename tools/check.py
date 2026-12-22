@@ -1,6 +1,7 @@
-"""Check every scanner file, then rebuild scanners.json and the scanner table in README.md.
+"""Check every scanner page and software page, then rebuild what is built from them: scanners.json, the two
+tables in README.md and the list of scanners in each software page.
 
-    python tools/check.py           check, then write scanners.json and the README table
+    python tools/check.py           check, then write scanners.json, the README tables and the lists
     python tools/check.py --check   check only: change nothing, fail if anything is wrong or out of date
 
 Needs Python 3.11 or later, PyYAML and jsonschema (tools/requirements.txt).
@@ -18,8 +19,13 @@ from jsonschema import Draft202012Validator
 
 FORMAT_VERSION = 1
 HEADINGS = ('## On a Mac', '## On Windows', '## Known problems')
+SOFTWARE_HEADINGS = ('## What it is', '## Known problems', '## Scanners that use it')
+# The scanner table in README.md, and the list of scanners in each software page.
 TABLE_START = '<!-- scanners:start -->'
 TABLE_END = '<!-- scanners:end -->'
+# The software table in README.md.
+SOFTWARE_START = '<!-- software:start -->'
+SOFTWARE_END = '<!-- software:end -->'
 SYSTEMS = (('mac', 'a Mac'), ('windows', 'Windows'))
 
 
@@ -72,6 +78,9 @@ def _plain(error) -> str:
             return f'field "{field}": {value!r} must be a day (YYYY-MM-DD) or a month (YYYY-MM) that exists.'
         if '^https://' in rule:
             return f'field "{field}": {value!r} must be a link that starts with https://.'
+        if rule.startswith('^software/'):
+            return (f'field "{field}": {value!r} must be the path of a page under software/, such as '
+                    'software/epson/epson-scan.md.')
         return f'field "{field}": {value!r} is not written the way this field needs (pattern {rule}).'
     if v == 'enum':
         return f'field "{field}": {value!r} is not one of the allowed values: {", ".join(map(str, rule))}.'
@@ -81,6 +90,10 @@ def _plain(error) -> str:
         return f'field "{field}": the list has the same item twice.'
     if v == 'anyOf' and list(error.absolute_path)[-1:] == ['our_driver']:
         return f'field "{field}": must be no, or the name of a driver family such as epson-direct.'
+    if v == 'anyOf' and not error.absolute_path:
+        return f'{field}: it needs a "mac" block, a "windows" block or both, to say which system the software is for.'
+    if v == 'const' and list(error.absolute_path) == ['built_in']:
+        return f'field "{field}": must be yes. Leave the line out when there is something to install.'
     if v in ('anyOf', 'const'):
         return f'field "{field}": {value!r} is not an allowed value.'
     return f'field "{field}": {error.message}'
@@ -105,35 +118,37 @@ def split_file(text: str):
     raise ValueError('the header has no closing line of three hyphens (---).')
 
 
-def check_file(path: Path, root: Path, validator) -> tuple[dict | None, list[str]]:
-    rel = path.relative_to(root).as_posix()
+def _read(rel: str, text: str, validator, folder: str, name_field: str,
+          headings: tuple[str, ...]) -> tuple[dict | None, str, list[str]]:
+    """(header, body, errors): what every page is checked for. The header is None when it cannot be read."""
     errors: list[str] = []
     try:
-        head, body = split_file(path.read_text(encoding='utf-8'))
-    except (ValueError, UnicodeDecodeError) as exc:
-        return None, [f'{rel}: {exc}']
+        head, body = split_file(text)
+    except ValueError as exc:
+        return None, '', [f'{rel}: {exc}']
     try:
         header = yaml.load(head, Loader=_Loader)
     except yaml.YAMLError as exc:
         mark = getattr(exc, 'problem_mark', None)
         line = f' near line {mark.line + 2}' if mark is not None else ''
-        return None, [f'{rel}: the header is not valid YAML{line}: {getattr(exc, "problem", exc)}.']
+        return None, '', [f'{rel}: the header is not valid YAML{line}: {getattr(exc, "problem", exc)}.']
     if not isinstance(header, dict):
-        return None, [f'{rel}: the header must be a list of fields (name: value).']
+        return None, '', [f'{rel}: the header must be a list of fields (name: value).']
 
     for error in sorted(validator.iter_errors(header), key=lambda e: [str(p) for p in e.absolute_path]):
         errors.append(f'{rel}: {_plain(error)}')
 
-    if isinstance(header.get('maker'), str) and isinstance(header.get('model'), str):
-        expected = f'scanners/{slug(header["maker"])}/{slug(header["model"])}.md'
+    maker, name = header.get('maker'), header.get(name_field)
+    if isinstance(maker, str) and isinstance(name, str):
+        expected = f'{folder}/{slug(maker)}/{slug(name)}.md'
         if rel != expected:
-            errors.append(f'{rel}: the file is in the wrong place or has the wrong name: maker "{header["maker"]}" '
-                          f'and model "{header["model"]}" belong in {expected}.')
+            errors.append(f'{rel}: the file is in the wrong place or has the wrong name: maker "{maker}" '
+                          f'and {name_field} "{name}" belong in {expected}.')
 
     found = [line.rstrip() for line in body.splitlines() if line.startswith('## ')]
-    if tuple(found) != HEADINGS:
-        missing = [h for h in HEADINGS if h not in found]
-        extra = [h for h in found if h not in HEADINGS]
+    if tuple(found) != headings:
+        missing = [h for h in headings if h not in found]
+        extra = [h for h in found if h not in headings]
         why = []
         if missing:
             why.append('missing ' + ', '.join(f'"{h}"' for h in missing))
@@ -141,8 +156,21 @@ def check_file(path: Path, root: Path, validator) -> tuple[dict | None, list[str
             why.append('not allowed ' + ', '.join(f'"{h}"' for h in extra))
         if not why:
             why.append('they are out of order')
-        errors.append(f'{rel}: the page needs exactly the headings "## On a Mac", "## On Windows" and '
-                      f'"## Known problems", in that order ({"; ".join(why)}).')
+        wanted = ', '.join(f'"{h}"' for h in headings[:-1]) + f' and "{headings[-1]}"'
+        errors.append(f'{rel}: the page needs exactly the headings {wanted}, in that order ({"; ".join(why)}).')
+    return header, body, errors
+
+
+def check_file(path: Path, root: Path, validator) -> tuple[dict | None, list[str]]:
+    """One scanner page, on its own."""
+    rel = path.relative_to(root).as_posix()
+    try:
+        text = path.read_text(encoding='utf-8')
+    except UnicodeDecodeError as exc:
+        return None, [f'{rel}: {exc}']
+    header, _, errors = _read(rel, text, validator, 'scanners', 'model', HEADINGS)
+    if header is None:
+        return None, errors
 
     for key, _ in SYSTEMS:
         system = header.get(key)
@@ -154,7 +182,100 @@ def check_file(path: Path, root: Path, validator) -> tuple[dict | None, list[str
         family = system.get('our_driver')
         if isinstance(family, str) and not (root / 'drivers' / family).is_dir():
             errors.append(f'{rel}: field "{key} > our_driver": there is no folder drivers/{family}/ in this repository.')
+        if 'built_in' in system and system.get('route') != 'built into the system':
+            errors.append(f'{rel}: field "{key} > built_in": it is allowed only when "route" is "built into the '
+                          'system". Software the user installs goes under "needs".')
     return (header if not errors else None), errors
+
+
+def _title(header: dict) -> str:
+    """The software's full name: the maker first, unless the name already starts with it."""
+    maker, name = header['maker'], header['name']
+    return name if f'{name} '.casefold().startswith(f'{maker} '.casefold()) else f'{maker} {name}'
+
+
+def _marker_problem(text: str, start: str, end: str) -> str | None:
+    if text.count(start) != 1 or text.count(end) != 1 or text.find(start) > text.find(end):
+        return f'it needs one {start} line and, after it, one {end} line.'
+    return None
+
+
+def _between(text: str, start: str, end: str, built: str) -> str:
+    before, rest = text.split(start, 1)
+    return f'{before}{start}\n{built}\n{end}{rest.split(end, 1)[1]}'
+
+
+def check_software_file(path: Path, root: Path, validator) -> tuple[dict | None, list[str]]:
+    """One software page, on its own."""
+    rel = path.relative_to(root).as_posix()
+    try:
+        text = path.read_text(encoding='utf-8')
+    except UnicodeDecodeError as exc:
+        return None, [f'{rel}: {exc}']
+    header, body, errors = _read(rel, text, validator, 'software', 'name', SOFTWARE_HEADINGS)
+    if header is None:
+        return None, errors
+    if isinstance(header.get('maker'), str) and isinstance(header.get('name'), str):
+        titles = [line.rstrip() for line in body.splitlines() if line.startswith('# ')]
+        if titles != [f'# {_title(header)}']:
+            errors.append(f'{rel}: the page needs one title, "# {_title(header)}", above its headings.')
+    problem = _marker_problem(text, TABLE_START, TABLE_END)
+    if problem:
+        errors.append(f'{rel}: {problem}')
+    elif SOFTWARE_HEADINGS[-1] in body and body.index(TABLE_START) < body.index(SOFTWARE_HEADINGS[-1]):
+        errors.append(f'{rel}: the {TABLE_START} and {TABLE_END} lines belong under "{SOFTWARE_HEADINGS[-1]}".')
+    return (header if not errors else None), errors
+
+
+def _pointers(header: dict):
+    """Every pointer from a scanner page to a software page, as (system key, field, number, entry)."""
+    for key, _ in SYSTEMS:
+        for field in ('needs', 'built_in'):
+            for i, entry in enumerate((header.get(key) or {}).get(field, [])):
+                yield key, field, i, entry
+
+
+def check_pointers(headers: dict[str, dict], software: dict[str, dict | None]) -> list[str]:
+    """Every pointer leads to the right software page. A software page that has problems of its own is None."""
+    errors: list[str] = []
+    for rel, header in sorted(headers.items()):
+        for key, field, i, entry in _pointers(header):
+            page, where = entry['page'], f'{rel}: field "{key} > {field} > {i} > '
+            if page not in software:
+                errors.append(f'{where}page": {page} does not exist in this repository. Correct the path, or add the '
+                              'page from TEMPLATE_SOFTWARE.md.')
+                continue
+            target = software[page]
+            if target is None:
+                continue
+            if entry['name'] != target['name']:
+                errors.append(f'{where}name": "{entry["name"]}" is not the name {page} gives, "{target["name"]}". '
+                              'Write it exactly as that page does.')
+            if key not in target:
+                errors.append(f'{where}page": {page} has no "{key}" block, so it does not say the software is for '
+                              f'{dict(SYSTEMS)[key]}. Point to other software, or add the block with its source.')
+            if field == 'needs' and target.get('built_in'):
+                errors.append(f'{where}page": {page} is built into the system ("built_in: yes"), so there is nothing '
+                              'to install. Put it under "built_in" instead.')
+            if field == 'built_in' and not target.get('built_in'):
+                errors.append(f'{where}page": {page} is not marked "built_in: yes". Software the user installs goes '
+                              'under "needs".')
+    return errors
+
+
+def check_software(software: dict[str, dict], used_by: dict[str, dict[str, list[dict]]]) -> list[str]:
+    """Checks across software pages: one page per maker and name, and a scanner page that points to each."""
+    errors: list[str] = []
+    seen: dict[tuple[str, str], str] = {}
+    for rel, header in sorted(software.items()):
+        name = (header['maker'].casefold(), header['name'].casefold())
+        if name in seen:
+            errors.append(f'{rel}: maker and name "{header["maker"]} {header["name"]}" are already in {seen[name]}.')
+        seen.setdefault(name, rel)
+        if not any(used_by.get(rel, {}).values()):
+            errors.append(f'{rel}: no scanner page points to this page. Point to it from the pages of the scanners it '
+                          'runs ("page", under "needs" or "built_in"), or delete it.')
+    return errors
 
 
 def check_all(header_by_file: dict[str, dict]) -> list[str]:
@@ -202,7 +323,8 @@ def _system_cell(system) -> str:
     route = system['route']
     if route == 'none known':
         return 'no route known'
-    names = [n['name'] for n in system.get('needs', [])[:1]]
+    names = [n['name'] + (f' (made for {n["made_for"]})' if n.get('made_for') else '')
+             for n in system.get('needs', [])[:1]]
     through = f' ({system["interface"]})' if system.get('interface') else ''
     return f'{route}{through}' + (f', {names[0]}' if names and route == "maker's driver" else '')
 
@@ -237,73 +359,118 @@ def readme_table(entries: list[dict]) -> str:
     return '\n'.join(rows)
 
 
-def build(root: Path) -> tuple[list[str], str | None, str | None]:
-    """(errors, scanners.json text, README text). The texts are None when there are errors."""
-    validator = Draft202012Validator(json.loads((root / 'schema.json').read_text(encoding='utf-8')))
+def find_users(entries: list[dict]) -> dict[str, dict[str, list[dict]]]:
+    """For each software page, the scanner entries that point to it on each system, in the order given."""
+    users: dict[str, dict[str, list[dict]]] = {}
+    for entry in entries:
+        for key, _, _, pointer in _pointers(entry):
+            listed = users.setdefault(pointer['page'], {}).setdefault(key, [])
+            if entry not in listed:
+                listed.append(entry)
+    return users
+
+
+def scanner_list(rel: str, users: dict[str, list[dict]]) -> str:
+    """The "Scanners that use it" list of one software page."""
+    up = '../' * rel.count('/')
+    parts = []
+    for key, label in SYSTEMS:
+        if users.get(key):
+            parts.append(f'On {label}:\n\n' + '\n'.join(
+                f'- [{e["maker"]} {e["model"]}]({up}{e["file"]})' for e in users[key]))
+    return '\n' + '\n\n'.join(parts) + '\n'
+
+
+def software_table(software: list[dict], users: dict[str, dict[str, list[dict]]]) -> str:
+    rows = ['| Maker | Software | Mac | Windows | Built in | Scanner pages |', '|---|---|---|---|---|---|']
+    for s in sorted(software, key=lambda s: (s['maker'].casefold(), s['name'].casefold())):
+        cells = [s[key].get('interface', 'yes') if key in s else 'no' for key, _ in SYSTEMS]
+        pages = {e['file'] for listed in users[s['file']].values() for e in listed}
+        rows.append('| ' + ' | '.join([s['maker'], f'[{s["name"]}]({s["file"]})', *cells, _yes(s.get('built_in')),
+                                       str(len(pages))]) + ' |')
+    return '\n'.join(rows)
+
+
+def _read_folder(root: Path, folder: str, what: str, check_one, validator) -> tuple[dict[str, dict | None], list[str]]:
+    """Every page under a folder: its header, or None when the page has problems."""
     errors: list[str] = []
-    headers: dict[str, dict] = {}
-    scanners = root / 'scanners'
-    files = sorted(scanners.rglob('*')) if scanners.is_dir() else []
-    for path in files:
+    headers: dict[str, dict | None] = {}
+    top = root / folder
+    for path in sorted(top.rglob('*')) if top.is_dir() else []:
         if path.is_dir() or path.name.startswith('.'):
             continue
         rel = path.relative_to(root).as_posix()
         if path.suffix != '.md':
-            errors.append(f'{rel}: only .md scanner files belong under scanners/.')
+            errors.append(f'{rel}: only .md {what} files belong under {folder}/.')
             continue
-        header, problems = check_file(path, root, validator)
+        headers[rel], problems = check_one(path, root, validator)
         errors.extend(problems)
-        if header is not None:
-            headers[rel] = header
+    return headers, errors
+
+
+def build(root: Path) -> tuple[list[str], dict[str, str]]:
+    """(errors, the text of every built file by its path). There are no texts when there are errors."""
+    def schema(name):
+        return Draft202012Validator(json.loads((root / name).read_text(encoding='utf-8')))
+
+    all_headers, errors = _read_folder(root, 'scanners', 'scanner', check_file, schema('schema.json'))
+    software, problems = _read_folder(root, 'software', 'software', check_software_file, schema('software.schema.json'))
+    errors.extend(problems)
+    headers = {rel: header for rel, header in all_headers.items() if header is not None}
+    errors.extend(check_pointers(headers, software))
+    entries = sorted(({**header, 'file': rel} for rel, header in headers.items()),
+                     key=lambda e: (e['maker'].casefold(), e['model'].casefold()))
+    users = find_users(entries) if not errors else {}
     if not errors:
         errors.extend(check_all(headers))
+        errors.extend(check_software(software, users))
     readme_path = root / 'README.md'
     readme = readme_path.read_text(encoding='utf-8') if readme_path.exists() else ''
-    if readme.count(TABLE_START) != 1 or readme.count(TABLE_END) != 1 or readme.find(TABLE_START) > readme.find(TABLE_END):
-        errors.append(f'README.md: it needs one {TABLE_START} line and, after it, one {TABLE_END} line.')
+    for start, end in ((TABLE_START, TABLE_END), (SOFTWARE_START, SOFTWARE_END)):
+        problem = _marker_problem(readme, start, end)
+        if problem:
+            errors.append(f'README.md: {problem}')
     if errors:
-        return errors, None, None
+        return errors, {}
 
-    entries = []
-    for rel, header in headers.items():
-        entry = dict(header)
-        entry['file'] = rel
-        entries.append(entry)
-    entries.sort(key=lambda e: (e['maker'].casefold(), e['model'].casefold()))
-    data = {'format': FORMAT_VERSION, 'scanners': entries}
-    json_text = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + '\n'
-    before, rest = readme.split(TABLE_START, 1)
-    _, after = rest.split(TABLE_END, 1)
-    readme_text = f'{before}{TABLE_START}\n{readme_table(entries)}\n{TABLE_END}{after}'
-    return [], json_text, readme_text
+    software_entries = [{**header, 'file': rel} for rel, header in sorted(software.items())]
+    data = {'format': FORMAT_VERSION, 'scanners': entries, 'software': software_entries}
+    readme = _between(readme, TABLE_START, TABLE_END, readme_table(entries))
+    readme = _between(readme, SOFTWARE_START, SOFTWARE_END, software_table(software_entries, users))
+    texts = {'scanners.json': json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True) + '\n',
+             'README.md': readme}
+    for rel in software:
+        page = (root / rel).read_text(encoding='utf-8')
+        texts[rel] = _between(page, TABLE_START, TABLE_END, scanner_list(rel, users[rel]))
+    return [], texts
 
 
 def main(argv=None, root: Path | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description='Check every scanner page and software page, then rebuild what is '
+                                                 'built from them.')
     parser.add_argument('--check', action='store_true', help='change nothing; fail if anything is wrong or out of date')
     args = parser.parse_args(argv)
     root = Path(root or Path(__file__).resolve().parents[1])
 
-    errors, json_text, readme_text = build(root)
+    errors, texts = build(root)
     if errors:
         print(f'{len(errors)} problem{"s" if len(errors) != 1 else ""} found:', file=sys.stderr)
         for error in errors:
             print(f'  {error}', file=sys.stderr)
         return 1
 
-    targets = ((root / 'scanners.json', json_text), (root / 'README.md', readme_text))
-    stale = [path for path, text in targets if not path.exists() or path.read_text(encoding='utf-8') != text]
+    stale = [rel for rel, text in texts.items()
+             if not (root / rel).exists() or (root / rel).read_text(encoding='utf-8') != text]
     if args.check:
-        for path in stale:
-            print(f'{path.name} is out of date: run python tools/check.py and commit the result.', file=sys.stderr)
+        for rel in stale:
+            print(f'{rel} is out of date: run python tools/check.py and commit the result.', file=sys.stderr)
         if not stale:
-            print('All scanner files are valid, and scanners.json and the README table are up to date.')
+            print('All scanner and software pages are valid, and everything built from them is up to date.')
         return 1 if stale else 0
-    for path, text in targets:
-        if path in stale:
-            path.write_text(text, encoding='utf-8', newline='\n')
-            print(f'Wrote {path.name}.')
-    print('All scanner files are valid.')
+    for rel in stale:
+        (root / rel).write_text(texts[rel], encoding='utf-8', newline='\n')
+        print(f'Wrote {rel}.')
+    print('All scanner and software pages are valid.')
     return 0
 
 

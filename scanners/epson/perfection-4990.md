@@ -15,6 +15,7 @@ mac:
   interface: Image Capture
   needs:
     - name: ICA Scanner Driver
+      page: software/epson/ica-scanner-driver.md
       version: "5.8.23"
       infrared: no
   our_driver: no
@@ -23,7 +24,9 @@ windows:
   route: maker's driver
   interface: TWAIN
   needs:
-    - name: "Epson Scan (made for older Windows)"
+    - name: Epson Scan
+      page: software/epson/epson-scan.md
+      made_for: older Windows
       infrared: yes
       note: "Epson offers none for Windows 10 or 11. Version 3.04 has been seen to run on Windows 11."
   our_driver: no
@@ -112,11 +115,10 @@ steps follow Epson's documents and drivers.
 ## Known problems
 
 - **Windows 11: the driver does not answer a question about Digital ICE.** With Epson Scan 3.04 on Windows 11,
-  the driver gave no answer when another program asked whether it has a Digital ICE switch. Timeline Negative
-  Scanner before 0.20.20 stopped every Preview because of this. 0.20.20 and later go on without the answer: on
-  one user's 4990, 0.20.20's Preview and its one-time Digital ICE check then worked. The photographs scanned
-  there with Digital ICE came out poor, and the cause is not known yet. In December 2026 the version on the app's
-  download page for Windows was still 0.20.17.
+  Timeline Negative Scanner before 0.20.20 stopped every Preview because of this. On one user's 4990, 0.20.20's
+  Preview and its one-time Digital ICE check then worked. The photographs scanned there with Digital ICE came out
+  poor, and the cause is not known yet. The 4490 had the same stop: see
+  [Epson Scan's known problems](../../software/epson/epson-scan.md#known-problems).
 - **Windows 11: the second part of a long scan would not start.** After a plain 2,400 DPI pass of about 80
   megapixels, Epson Scan 3.04 refused to start the next part of the scan a moment later, with Epson's box "EPSON
   Scan cannot be started", which offers its Troubleshooting Assistant. Shorter passes, and passes with Digital ICE,
@@ -124,4 +126,5 @@ steps follow Epson's documents and drivers.
   pass; that is not proven. Timeline Negative Scanner 0.20.21 answers No on that box, waits 5, 10 and then 15
   seconds and tries again; it has not been tried on a 4990 yet.
 - **Windows 10 and 11: Epson offers no driver.** Scan with other scanning software, such as VueScan or SilverFast,
-  or use a Mac.
+  or use a Mac. The same is true of other older Epson scanners: see
+  [Epson Scan's known problems](../../software/epson/epson-scan.md#known-problems).

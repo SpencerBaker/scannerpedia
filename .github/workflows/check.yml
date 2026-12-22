@@ -18,7 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Install the two packages
         run: pip install -r tools/requirements.txt
-      - name: Check the scanner files, scanners.json and the README table
+      - name: Check the scanner and software pages, and everything built from them
         run: python tools/check.py --check
       - name: Run the tests
         run: python -m unittest discover -s tests -v

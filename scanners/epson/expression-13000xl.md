@@ -15,6 +15,7 @@ mac:
   interface: Image Capture
   needs:
     - name: Epson Scan 2
+      page: software/epson/epson-scan-2.md
       infrared: no
       note: "Installs the Image Capture driver for this scanner."
   our_driver: no
@@ -24,6 +25,7 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan 2
+      page: software/epson/epson-scan-2.md
       infrared: no
   our_driver: no
   max_dpi: 2400

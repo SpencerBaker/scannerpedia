@@ -16,10 +16,12 @@ mac:
   interface: Image Capture
   needs:
     - name: ICA Scanner Driver
+      page: software/epson/ica-scanner-driver.md
       version: "5.8.23"
       link: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011
       infrared: no
     - name: Epson Scan 2
+      page: software/epson/epson-scan-2.md
       version: "6.7.84"
       link: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011
       infrared: no
@@ -64,10 +66,12 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan
+      page: software/epson/epson-scan.md
       version: "3.9.3.3"
       link: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011
       infrared: yes
     - name: Epson Scan 2
+      page: software/epson/epson-scan-2.md
       link: https://epson.com/Support/Scanners/Perfection-Series/Epson-Perfection-V600-Photo/s/SPT_B11B198011
       infrared: no
       note: Epson says its Epson Scan 2 driver for the V600 has no Digital ICE.

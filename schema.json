@@ -77,6 +77,10 @@
     "link": {
       "type": "string", "maxLength": 300, "pattern": "^https://[^\\s]+$"
     },
+    "software_page": {
+      "description": "The software's own page, as a path from the top of the repository, such as software/epson/epson-scan.md.",
+      "type": "string", "maxLength": 200, "pattern": "^software/[a-z0-9-]+/[a-z0-9-]+\\.md$"
+    },
     "dpi": {"type": "integer", "minimum": 50, "maximum": 12800},
     "area": {
       "description": "The area the film unit lights, in inches.",
@@ -102,12 +106,26 @@
           "description": "The maker's software to install. Where more than one is listed, one is enough, and the first is the one to choose.",
           "type": "array", "maxItems": 5,
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["name"],
+            "type": "object", "additionalProperties": false, "required": ["name", "page"],
             "properties": {
-              "name": {"type": "string", "minLength": 1, "maxLength": 80},
+              "name": {"description": "The software's name, exactly as its own page under software/ gives it.", "type": "string", "minLength": 1, "maxLength": 80},
+              "page": {"$ref": "#/$defs/software_page"},
+              "made_for": {"description": "Which versions of the system the maker offers the software for on this scanner, in a few words such as \"older Windows\". Only when they are not the current ones.", "type": "string", "minLength": 1, "maxLength": 40},
               "version": {"description": "The version this file's facts were seen with. Put it in quotes.", "type": "string", "maxLength": 40, "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]*$"},
               "link": {"$ref": "#/$defs/link"},
               "infrared": {"description": "Whether this software offers infrared dust removal on this scanner.", "type": "boolean"},
+              "note": {"type": "string", "maxLength": 200}
+            }
+          }
+        },
+        "built_in": {
+          "description": "The drivers built into the system that run this scanner. Where more than one is listed, the first is the one to choose. Allowed only when route is \"built into the system\".",
+          "type": "array", "minItems": 1, "maxItems": 3,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["name", "page"],
+            "properties": {
+              "name": {"description": "The driver's name, exactly as its own page under software/ gives it.", "type": "string", "minLength": 1, "maxLength": 80},
+              "page": {"$ref": "#/$defs/software_page"},
               "note": {"type": "string", "maxLength": 200}
             }
           }

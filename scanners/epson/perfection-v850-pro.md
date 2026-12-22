@@ -17,6 +17,7 @@ mac:
   interface: Image Capture
   needs:
     - name: ICA Scanner Driver
+      page: software/epson/ica-scanner-driver.md
       version: "5.8.23"
       infrared: no
   our_driver: no
@@ -26,8 +27,10 @@ windows:
   interface: TWAIN
   needs:
     - name: Epson Scan
+      page: software/epson/epson-scan.md
       infrared: yes
     - name: Epson Scan 2
+      page: software/epson/epson-scan-2.md
       infrared: no
       note: "Epson Scan 2 has no Digital ICE."
   our_driver: no
