@@ -61,7 +61,8 @@ It uses Apple's frameworks only. It needs the scanner's Image Capture driver, wh
 program first: a scanner takes one program at a time.
 
 The connector stops by itself if the program that started it goes away (it checks ten times a second), cancelling
-a scan first.
+a scan first and deleting its copy (see "The copy Image Capture leaves"). It goes on without a reader for as long as
+that takes.
 
 ## Requests
 
@@ -370,9 +371,9 @@ afterwards, and offers no setting to prevent it and no way to ask for its name. 
 bits leaves 86 MB.
 
 From version 4 the connector deletes that file once the scan has ended and the driver session is closed: after a
-complete scan, a driver error, a cancel, or when the program that started it goes away. It deletes one file at
-most, and only a file it can prove is this scan's copy: a plain file of this user, directly in that folder, that
-was not there before the scan, and
+complete scan, a driver error, a cancel, or (dependably from version 5) when the program that started it goes
+away. It deletes one file at most, and only a file it can prove is this scan's copy: a plain file of this user,
+directly in that folder, that was not there before the scan, and
 
 - the connector itself had it open while rows arrived (ImageCaptureCore reads the rows back from it), or
 - when no rows arrived that way: it is the only such file that appeared during the scan, this scanner's own driver
@@ -397,10 +398,13 @@ An error before a scan was asked for (a refused area, a missing scanner) has no 
 
 What remains:
 
-- **A connector that is ended from outside during a scan** (SIGTERM, SIGKILL) cannot delete anything, and the
-  driver still finishes the scan and writes the whole picture. Use `cancel_file` and wait for the last line; end
-  the process only when that fails.
-- **Versions 1 to 3 leave a copy of every scan.** A program that uses one should move to version 4. Do not delete
+- **A connector that is itself ended during a scan** deletes nothing, and the driver still finishes the scan and
+  writes the whole picture. That goes for SIGTERM, SIGINT and SIGHUP, for a crash, and for SIGKILL, which no program
+  can handle. So use `cancel_file` and wait for the last line, 30 seconds at least (a cancelled film scan took the
+  V600 up to 15.4), and end the process only when that fails.
+- **Version 4 can leave the copy when the program that started it goes away.** The first line it writes to a program
+  that is gone ends it (SIGPIPE), before it has cancelled the scan. Version 5 ignores that signal.
+- **Versions 1 to 3 leave a copy of every scan.** A program that uses one should move to version 5. Do not delete
   `*.ica` files by pattern: another program's scan may be among them, or be in progress.
 - A driver that cannot write Apple's raw format is asked for a TIFF file instead. That was read from the framework,
   not seen: the connector does not look for such a file.
@@ -438,7 +442,7 @@ Create the file named in `cancel_file`. Its contents do not matter.
 
 - The connector looks for it ten times a second during the whole run. Before a scan starts it ends at once with
   `cancelled`. During a scan it asks the driver to cancel and ends with `cancelled` when the driver answers,
-  which can take seconds (measured on the V600: 4.8 seconds).
+  which can take seconds (measured on the V600: 4.8 seconds in one film scan, 15.4 in another).
 - Give the connector time to stop through the driver before ending the process. Ending it with its session open
   holds the scanner from other programs for a while.
 - Ending the process that started the connector also cancels the scan.
@@ -519,6 +523,13 @@ On 2026-12-21, on an Epson Perfection V600 attached to a Mac (Apple silicon, mac
   Ended with SIGTERM in the middle of a scan, versions 3 and 4 both left a complete copy. A scan that the driver
   itself ends with an error was not run with version 4 (`tests/test_mac_connector.py` covers the file it leaves, with
   made-up files).
+- Version 5, the same day, on the same scanner and Mac: the program that started the connector was ended during film
+  scans, with every `.ica` file in the temporary folder listed before and after.
+  - At 3,200 DPI and 16 bits (1.4 x 1 inch), as the first rows arrived, twice: the connector cancelled, the rest of
+    the rows came all the same, and it deleted the copy (86,016,112 bytes). Version 4, in the same test, was ended by
+    its next line and left that copy.
+  - At 300 DPI and 8 bits (1 inch square), before any row: the driver ended 15.4 seconds after the cancel, and the
+    connector deleted the copy (270,112 bytes). Version 4 did the same here, with nothing to write in between.
 - The refusals (no request, unreadable request, unknown command, `ice: true`), an unknown scanner
   (`not_answering`), a cancel file present from the start (`cancelled`), an area over 115 megapixels and an empty
   area (`scan_area`) answered as this page says.

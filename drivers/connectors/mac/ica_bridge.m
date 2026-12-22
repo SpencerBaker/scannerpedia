@@ -43,9 +43,10 @@
 #include <fcntl.h>
 #include <libproc.h>
 
-#define BRIDGE_VERSION "4"                        // 2: the command trace (trace_path), 2026-11-26
+#define BRIDGE_VERSION "5"                        // 2: the command trace (trace_path), 2026-11-26
                                                   // 3: the unit field and the driver error fields, 2026-12-21
                                                   // 4: removes the copy of the scan Image Capture leaves behind, 2026-12-21
+                                                  // 5: does so too when the program that started it is gone, 2026-12-21
 
 static const double kMaxPixels = 115e6;          // the largest scan taken in one piece
 static const double kDpiTolerance = 0.1;          // a resolution the driver changed by more is a change
@@ -1306,6 +1307,9 @@ static NSDictionary *levelSummary(void) {
 @end
 
 int main(int argc, const char *argv[]) {
+    // When the program that started this one goes away, the next line written to it would end this process at once
+    // (SIGPIPE), before tick has cancelled the scan and exitNow has removed its copy. Ignored, the write just fails.
+    signal(SIGPIPE, SIG_IGN);
     @autoreleasepool {
         char line[65536];
         if (!fgets(line, sizeof line, stdin)) { emit(@{@"event": @"error", @"message": @"No request."}); return 1; }
