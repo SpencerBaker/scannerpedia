@@ -690,7 +690,7 @@ static const int kSessions = 4;
 - (void)device:(ICDevice *)device didEncounterError:(NSError *)error {
     trace(@"device_error", @{@"error": errorInfo(error), @"scanning": @(self.scanning), @"unit": @(self.unit != nil)});
     // While scanning, the driver may report it again through didCompleteScanWithError, or end the scan
-    // with no error and no rows (the V600's film unit under macOS 27.2.1, error -9933). Either way the
+    // with no error and no rows (the V600 with the document mat left in its lid, error -9933). Either way the
     // first one is kept for the error event.
     if (self.scanning && !self.driverError) self.driverError = error;
     if (!self.scanning && !self.finished && self.unit) {

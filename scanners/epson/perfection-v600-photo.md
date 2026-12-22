@@ -125,8 +125,8 @@ software holds every time it is used, so there is no driver of ours for it.
 5. To scan a print: put it face down on the glass, close the lid, choose the scanner in Image Capture and press
    **Scan**. Epson Scan 2 works too, and so does [FrontBack Scanner](https://timelinescan.com/frontback-scanner/),
    a free app for prints.
-6. To scan film: take the white backing out of the lid, put the film in Epson's film holder emulsion side down,
-   set the holder on the glass and close the lid.
+6. To scan film: take the white backing (the document mat) out of the lid, put the film in Epson's film holder
+   emulsion side down, set the holder on the glass and close the lid.
    Then scan with Epson Scan 2 or Image Capture, choosing the film unit, or with
    [Timeline Negative Scanner](https://timelinescan.com/timeline-negative-scanner/), a free app that finds each
    frame and turns negatives into finished photographs.
@@ -146,8 +146,8 @@ software holds every time it is used, so there is no driver of ours for it.
 4. Check that Windows sees it: open Epson Scan. If it says **Cannot communicate with the scanner**, check the
    cable and the power, then open it again.
 5. To scan a print: put it face down on the glass, close the lid and scan with Epson Scan.
-6. To scan film: take the white backing out of the lid, put the film in Epson's film holder emulsion side down,
-   set the holder on the glass and close the lid. Then scan with Epson Scan, or with
+6. To scan film: take the white backing (the document mat) out of the lid, put the film in Epson's film holder
+   emulsion side down, set the holder on the glass and close the lid. Then scan with Epson Scan, or with
    [Timeline Negative Scanner](https://timelinescan.com/timeline-negative-scanner/), which uses Epson Scan's
    driver. Close Epson Scan first: only one program can use the scanner at a time.
 7. Dust removal with infrared: in Epson Scan it is **Digital ICE**, in Professional Mode
