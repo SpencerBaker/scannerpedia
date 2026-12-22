@@ -2461,11 +2461,11 @@
           {
             "date": "2026-12-21",
             "driver": "ICA Scanner Driver 5.8.23",
-            "result": "fails",
+            "result": "works",
             "source": "the maintainers' own scanner",
             "system": "macOS 27.2.1, Apple silicon",
-            "through": "Scannerpedia's Mac connector, versions 2 and 3",
-            "what": "every film scan stops about 6 seconds in with no picture (Image Capture error -9933), at every setting tried"
+            "through": "Scannerpedia's Mac connector 3",
+            "what": "film scans at 300 DPI (8-bit, whole film area) and 3,200 DPI (16-bit, an area the size of one 35 mm frame), with the document mat out of the lid"
           }
         ]
       },

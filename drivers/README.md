@@ -45,9 +45,9 @@ python3 protocol/check_examples.py
 Quit Image Capture, Preview and the maker's scanning program first: a scanner takes one program at a time.
 
 Tested on 2026-12-21 with an Epson Perfection V600 under macOS 27.2.1 (Epson's Image Capture driver 5.8.23):
-list, capabilities and flatbed scans at 8 and 16 bits work. Every film scan stopped before any picture arrived,
-with driver error -9933. Film scans through the same connector worked on that scanner under macOS 26.4. See
-`PROTOCOL.md`, "Limits" and "What has been run".
+list, capabilities, flatbed scans and film scans work. While the white document mat is in the scanner's lid, a
+film scan stops with driver error -9933 and no picture, so take the mat out first. See `PROTOCOL.md`, "Limits"
+and "What has been run".
 
 ## Changes
 

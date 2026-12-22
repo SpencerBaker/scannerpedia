@@ -52,9 +52,9 @@ mac:
       system: macOS 27.2.1, Apple silicon
       date: 2026-12-21
       source: the maintainers' own scanner
-    - result: fails
-      what: every film scan stops about 6 seconds in with no picture (Image Capture error -9933), at every setting tried
-      through: Scannerpedia's Mac connector, versions 2 and 3
+    - result: works
+      what: film scans at 300 DPI (8-bit, whole film area) and 3,200 DPI (16-bit, an area the size of one 35 mm frame), with the document mat out of the lid
+      through: Scannerpedia's Mac connector 3
       driver: ICA Scanner Driver 5.8.23
       system: macOS 27.2.1, Apple silicon
       date: 2026-12-21
@@ -162,13 +162,11 @@ software holds every time it is used, so there is no driver of ours for it.
 - **Mac: the film unit is sometimes missing right after a scan.** Epson's Mac driver sometimes opens without its
   film unit just after a scan. Opening the scanner again brings it back; Timeline Negative Scanner does this by
   itself, which can add up to ten seconds.
-- **Mac, macOS 27: film scans stop with no picture.** On 2026-12-21, on macOS 27.2.1 with Epson's ICA Scanner
-  Driver 5.8.23, every film scan through Image Capture stopped about 6 seconds in and gave no picture (error
-  -9933), at every resolution and setting tried. Scans of prints on the glass worked. Film scans on the same
-  scanner and Mac worked on macOS 26.4 on 2026-12-03. The cause is not known yet: it is either macOS 27 with
-  Epson's driver, or this scanner's film unit. What you can try: make a film preview in Epson Scan 2 (if that
-  works, the scanner is fine); check that the lid's cable is plugged into the back of the scanner and that the
-  white backing is out of the lid; switch the scanner off and on.
+- **Film scans stop with no picture while the white document mat is in the lid.** The mat covers the light in
+  the lid that film scans need. On a Mac, through Image Capture, the scan then stops about 6 seconds in with no
+  picture (error -9933); once it hung instead. Epson Scan 2's film preview fails too. Take the document mat out
+  of the lid and scan again. Seen in 2026-12 on macOS 27.2.1 with Epson's ICA Scanner Driver 5.8.23; with the
+  mat out, film scans worked on the same setup.
 - **Windows: stopping a scan with Digital ICE is slow.** Early in a Digital ICE pass Epson's driver does not
   answer, so Cancel can take a minute or more. Wait for it. Forcing the scan to stop once left the scanner
   needing to be switched off and on again.

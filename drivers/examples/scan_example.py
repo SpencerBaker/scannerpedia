@@ -14,8 +14,9 @@ Add --strict to refuse a resolution or area the driver would change. --list and 
 stop early.
 
 Run on an Epson Perfection V600 under macOS 27.2.1 (Epson's Image Capture driver 5.8.23) on
-2026-12-21: list, capabilities and flatbed scans at 8 and 16 bits worked. Film scans failed there
-with the driver error PROTOCOL.md describes under "Limits".
+2026-12-21: list, capabilities, flatbed scans at 8 and 16 bits and film scans worked. A film scan
+with the white document mat still in the scanner's lid ends with the driver error PROTOCOL.md
+describes under "Limits".
 """
 import argparse
 import json

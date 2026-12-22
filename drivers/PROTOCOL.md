@@ -416,10 +416,11 @@ stops growing at 4 MB. Its `start` line carries `bridge_version`. Its events: `s
 - **No colour modes.** RGB only. There is no grey or black-and-white mode, though drivers list other bit depths
   (`bit_depths` can include 1).
 - **No Digital ICE**, through Image Capture.
-- **Film scans on the V600 under macOS 27.2.1 fail.** Every film scan through Image Capture ended about 6.4
-  seconds after it started, with no rows and driver error -9933 ("An error occurred during scanning";
-  ImageCaptureCore's name for the code is "unsolicited error information received from a scanner"), while flatbed
-  scans on the same scanner worked. Film scans worked under macOS 26.4. The cause is not known yet.
+- **Take the document mat out before a film scan.** On the V600, a film scan with the white document mat still
+  in the lid ends about 6 seconds in with no rows and `driver_error_code` -9933 ("An error occurred during
+  scanning"; ImageCaptureCore's name for the code is "unsolicited error information received from a scanner").
+  Once it hung instead, so keep a timeout. When a film scan ends this way, an app can tell the person to take the
+  mat out of the lid.
 - **The resolution you ask for is a request.** Above the optical resolution the driver only interpolates;
   `frame_xresolution` stops at the optical resolution, but a scan request above it is not refused.
 - **One scanner, one program, one request at a time.** Do not run two connectors at once for one scanner, and
@@ -434,18 +435,33 @@ On 2026-12-21, on an Epson Perfection V600 attached to a Mac (Apple silicon, mac
   square at 300 DPI, at 8 and at 16 bits, came back complete (300 x 300 pixels, 270,000 and 540,000 bytes, the
   16-bit file little-endian, with one `rows` event). The examples in `protocol/examples/` named `flatbed` are
   those runs.
-- Version 3 and version 2 (the copy Timeline Negative Scanner 0.20.21 ships), sent the same requests without
-  `unit`: `capabilities` gave identical replies, and a film scan at 300 DPI, 8 bits, over a 1 inch square gave
-  identical lines, except that version 3 added the `driver_error_` fields (-9933). Their traces differed only in
-  `bridge_version`.
-- Earlier that day, with version 2: film scans at 50, 300 and 600 DPI, 8 and 16 bits, strict and not, over a
-  1 inch square, a strip and the whole film area, on the positive and the negative unit, all failed as under
-  "Limits". Cancelling a film scan ended with `cancelled` 4.8 seconds after the file appeared. The refusals (no
-  request, unreadable request, unknown command, `ice: true`), an unknown scanner (`not_answering`), a cancel
-  file present from the start (`cancelled`), an area over 115 megapixels and an empty area (`scan_area`) answered
-  as this page says.
+- With the white document mat still in the scanner's lid:
+  - Version 3 and version 2 (the copy Timeline Negative Scanner 0.20.21 ships), sent the same requests without
+    `unit`: `capabilities` gave identical replies, and a film scan at 300 DPI, 8 bits, over a 1 inch square gave
+    identical lines, except that version 3 added the `driver_error_` fields (-9933). Their traces differed only
+    in `bridge_version`.
+  - Version 2: film scans at 50, 300 and 600 DPI, 8 and 16 bits, strict and not, over a 1 inch square, a strip
+    and the whole film area, on the positive and the negative unit, all failed as under "Limits". Cancelling a
+    film scan ended with `cancelled` 4.8 seconds after the file appeared.
+- Later the same day, with the mat out of the lid, every scan below completed with no warnings:
+  - Version 3, through `examples/scan_example.py --unit film`: the whole film area (2.7 x 9.54 inches) at
+    300 DPI, 8 bits. 810 x 2861 pixels, 6,952,230 bytes, 4 bands, the first after 24.6 seconds, 33.4 seconds in
+    all, on the positive transparency unit.
+  - Version 3 and version 2, sent the same request without `unit`: a 1 inch square at 300 DPI, 8 bits. Both gave
+    300 x 300 pixels, 270,000 bytes, `rgb8`, in one band. The lines were the same except for the file path and
+    two times in `transfer_info` (17.50 and 17.49 seconds, first band after 14.40 and 14.39). The traces had the
+    same steps in the same order, and differed in `bridge_version`, the times and the summary of picture levels.
+  - Version 3: an area the size of a 35 mm frame (1.4 x 1 inch) at 3,200 DPI, 16 bits. 4480 x 3200 pixels,
+    86,016,000 bytes, `rgb16le`, 42 bands, the first after 43.7 seconds, 47.7 seconds in all, with two `rows`
+    events near the end.
+  - Version 3, `"unit": "flatbed"`: a 1 inch square at 300 DPI, 8 bits, 300 x 300 pixels, 270,000 bytes.
+
+  These runs check that a scan completes. They do not judge how the picture looks.
+- The refusals (no request, unreadable request, unknown command, `ice: true`), an unknown scanner
+  (`not_answering`), a cancel file present from the start (`cancelled`), an area over 115 megapixels and an empty
+  area (`scan_area`) answered as this page says.
 
 Timeline Negative Scanner scanned film through version 2 on the same scanner and Mac on 2026-12-03, under macOS
 26.4 (ImageCaptureCore 2020.2.2): 300 DPI previews and 3,200 DPI 16-bit frames came back complete.
 
-Not run: a complete film scan under macOS 27; the `busy` error; a scanner other than the V600.
+Not run: the `busy` error; a scanner other than the V600.
