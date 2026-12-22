@@ -1,0 +1,14 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "Captured: the cancel file appeared 3 seconds into a film scan, before any row. The driver finished the scan all the same, and the connector deleted the copy it wrote (scan_copy). Epson Perfection V600, Mac connector 4, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "code": "cancelled",
+  "message": "Scan cancelled.",
+  "scan_copy": {
+   "removed": 1,
+   "removed_bytes": 270112,
+   "left": 0
+  },
+  "event": "error"
+ }
+}

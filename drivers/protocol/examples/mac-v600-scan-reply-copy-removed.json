@@ -1,0 +1,58 @@
+{
+ "schema": "reply.scan.schema.json",
+ "note": "Captured: a 1 inch square on the glass at 300 DPI, 16 bits. The connector deleted the copy Image Capture left (scan_copy). Epson Perfection V600, Mac connector 4, macOS 27.2.1, Image Capture driver 5.8.23, 2026-12-21.",
+ "message": {
+  "event": "result",
+  "data": {
+   "ice_requested": false,
+   "ice_applied": false,
+   "scan_copy": {
+    "removed": 1,
+    "removed_bytes": 540112,
+    "left": 0
+   },
+   "gamma": null,
+   "width": 300,
+   "positive_transparency": false,
+   "path": "/tmp/scan/print.rgb16",
+   "dpi": 300,
+   "transfer_info": {
+    "unit": "flatbed",
+    "bridge": "ica",
+    "bits_per_component": 16,
+    "seconds": 8.9,
+    "big_endian": false,
+    "seconds_to_first_band": 7.89,
+    "color_profile": "",
+    "features_off": [
+     "VF_UNSHARPMASK",
+     "VF_DESCREEN",
+     "VF_BACKLIGHTCORRECTION",
+     "VF_DUSTREMOVAL",
+     "VF_COLORRESTORATION"
+    ],
+    "max_rows_per_band": 300,
+    "levels_p99": [
+     151,
+     160,
+     160
+    ],
+    "features_not_off": [],
+    "bands": 1,
+    "driver": "5.8.23"
+   },
+   "height": 300,
+   "bit_depth": 16,
+   "warnings": [],
+   "ice_evidence": null,
+   "output_inverted": false,
+   "transfer_format": "rgb16le",
+   "region_inches": [
+    0,
+    0,
+    1,
+    1
+   ]
+  }
+ }
+}

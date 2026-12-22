@@ -38,9 +38,14 @@
 #include <signal.h>
 #include <time.h>
 #include <sys/sysctl.h>
+#include <sys/stat.h>
+#include <dirent.h>
+#include <fcntl.h>
+#include <libproc.h>
 
-#define BRIDGE_VERSION "3"                        // 2: the command trace (trace_path), 2026-11-26
+#define BRIDGE_VERSION "4"                        // 2: the command trace (trace_path), 2026-11-26
                                                   // 3: the unit field and the driver error fields, 2026-12-21
+                                                  // 4: removes the copy of the scan Image Capture leaves behind, 2026-12-21
 
 static const double kMaxPixels = 115e6;          // the largest scan taken in one piece
 static const double kDpiTolerance = 0.1;          // a resolution the driver changed by more is a change
@@ -339,6 +344,197 @@ static NSDictionary *deviceRow(ICDevice *device) {
              @"has_open_session": @(device.hasOpenSession)};
 }
 
+#pragma mark The copy Image Capture leaves
+
+// For a memory transfer, ImageCaptureCore still has the driver write the whole picture to a file. Inside this process
+// it makes up a name (a UUID and ".ica") and picks the folder (NSTemporaryDirectory()); the driver writes the picture
+// there, after a header of 112 bytes (ICARawFileHeader in Apple's ICADevices.h); the framework reads the bands back
+// from it when the driver does not send them itself, and then leaves it (macOS 27.2.1, Epson's driver 5.8.23). No
+// public property or callback names the file. So this class finds it and deletes it, once the scan has ended.
+//
+// It deletes at most one file, and only one it can prove is this scan's copy. Always: a plain file of this user, with
+// one link, directly in that folder, named as above, that was not there before the scan was asked for. And one of:
+//   1. This process had it open for reading while a band arrived: the framework was reading this scan's bands from it.
+//   2. When no band came that way (a cancel or an error before the first one): it is the only such file that appeared
+//      since the scan was asked for, this scanner's own driver was seen holding it open and has closed it
+//      since, and it is empty or its header and size fit the scan that was asked for.
+// Another program scanning at the same time makes a second file: 1 still tells them apart, and 2 then deletes nothing.
+static const off_t kCopyHeaderBytes = 112;
+static const double kCopyCloseSeconds = 3;        // how long to wait for the driver to let go of the file
+
+typedef struct {                                  // the start of ICARawFileHeader
+    uint32_t dataOffset, version, width, height, bytesPerRow, components, bitsPerComponent, bitsPerPixel,
+             colorSpaceModel, bitmapInfo, orientation, dpi;
+} CopyHeader;
+
+typedef struct { double width, height, slack, dpi; int bits; } CopyExpected;   // slack: pixels, each way
+
+@interface CopyWatch : NSObject
+- (instancetype)initWithFolder:(NSString *)folder driver:(NSString *)modulePath;
+- (void)look;                                     // often, from the scan request to the end
+- (void)lookAtOwnFiles;                           // while a band is being delivered
+- (NSDictionary *)removeExpecting:(CopyExpected)expected;   // once, at the end
+@end
+
+@implementation CopyWatch {
+    int _folder;
+    NSString *_path, *_driver;
+    struct timespec _asked, _changed;
+    NSMutableSet<NSString *> *_before;
+    NSMutableDictionary<NSString *, NSNumber *> *_appeared;   // name: inode
+    NSMutableSet<NSString *> *_byDriver;
+    NSString *_own;
+    ino_t _ownInode;
+}
+
+static BOOL isCopyName(NSString *name) {
+    return name.length == 40 && [name hasSuffix:@".ica"] && [[NSUUID alloc] initWithUUIDString:[name substringToIndex:36]];
+}
+
+- (NSArray<NSString *> *)names {
+    NSMutableArray *names = [NSMutableArray array];
+    int fd = openat(_folder, ".", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    DIR *dir = fd >= 0 ? fdopendir(fd) : NULL;
+    if (!dir) { if (fd >= 0) close(fd); return names; }
+    for (struct dirent *entry; (entry = readdir(dir));) {
+        if (entry->d_namlen != 40) continue;
+        NSString *name = @(entry->d_name);
+        if (name && isCopyName(name)) [names addObject:name];
+    }
+    closedir(dir);
+    return names;
+}
+
+- (instancetype)initWithFolder:(NSString *)folder driver:(NSString *)modulePath {
+    self = [super init];
+    _folder = open(folder.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+    if (_folder < 0) return nil;
+    _path = folder;
+    char real[PATH_MAX];                          // as proc_pidpath will name it
+    if (modulePath.length && realpath(modulePath.fileSystemRepresentation, real)) _driver = [@(real) stringByAppendingString:@"/"];
+    _appeared = [NSMutableDictionary dictionary];
+    _byDriver = [NSMutableSet set];
+    _before = [NSMutableSet setWithArray:[self names]];
+    clock_gettime(CLOCK_REALTIME, &_asked);
+    return self;
+}
+
+- (void)dealloc { if (_folder >= 0) close(_folder); }
+
+// The entry itself, never what a link points to.
+- (BOOL)entry:(NSString *)name stat:(struct stat *)s {
+    return fstatat(_folder, name.fileSystemRepresentation, s, AT_SYMLINK_NOFOLLOW) == 0;
+}
+
+- (BOOL)isPlain:(const struct stat *)s {
+    return S_ISREG(s->st_mode) && s->st_uid == getuid() && s->st_nlink == 1
+        && (s->st_birthtimespec.tv_sec > _asked.tv_sec
+            || (s->st_birthtimespec.tv_sec == _asked.tv_sec && s->st_birthtimespec.tv_nsec >= _asked.tv_nsec));
+}
+
+// Whether this scanner's driver has the file open now. Only the driver's own processes are asked. A search through
+// every process (proc_listpidspath) took 40 times as long, looks at what others have open on network drives as well,
+// and in one scan this program stood still for 33 seconds with it.
+- (BOOL)driverHolds:(NSString *)name {
+    pid_t pids[8192];
+    int count = _driver ? proc_listallpids(pids, sizeof pids) : 0;
+    for (int i = 0; i < count; i++) {
+        char program[PROC_PIDPATHINFO_MAXSIZE];
+        if (proc_pidpath(pids[i], program, sizeof program) <= 0 || strncmp(program, _driver.fileSystemRepresentation, strlen(_driver.fileSystemRepresentation)) != 0) continue;
+        struct proc_fdinfo files[1024];
+        int bytes = proc_pidinfo(pids[i], PROC_PIDLISTFDS, 0, files, sizeof files);
+        for (int k = 0; k < bytes / (int)sizeof files[0]; k++) {
+            struct vnode_fdinfowithpath info;
+            if (files[k].proc_fdtype != PROX_FDTYPE_VNODE
+                || proc_pidfdinfo(pids[i], files[k].proc_fd, PROC_PIDFDVNODEPATHINFO, &info, sizeof info) != sizeof info) continue;
+            struct stat s;
+            if ([@(info.pvip.vip_path).lastPathComponent isEqual:name] && [self entry:name stat:&s]
+                && s.st_ino == info.pvip.vip_vi.vi_stat.vst_ino && (uint32_t)s.st_dev == info.pvip.vip_vi.vi_stat.vst_dev) return YES;
+        }
+    }
+    return NO;
+}
+
+- (void)look {
+    struct stat folder;
+    if (fstat(_folder, &folder) != 0) return;
+    if (folder.st_mtimespec.tv_sec != _changed.tv_sec || folder.st_mtimespec.tv_nsec != _changed.tv_nsec) {
+        _changed = folder.st_mtimespec;
+        for (NSString *name in [self names]) {
+            struct stat s;
+            if ([_before containsObject:name] || _appeared[name] || ![self entry:name stat:&s]) continue;
+            _appeared[name] = @(s.st_ino);
+        }
+    }
+    for (NSString *name in _appeared) {
+        if (![_byDriver containsObject:name] && [self driverHolds:name]) [_byDriver addObject:name];
+    }
+}
+
+- (void)lookAtOwnFiles {
+    if (_own) return;
+    int found = 0, limit = MIN(getdtablesize(), 4096);
+    NSString *own = nil;
+    ino_t inode = 0;
+    for (int fd = 0; fd < limit; fd++) {
+        char path[MAXPATHLEN];
+        struct stat mine, entry;
+        int flags = fcntl(fd, F_GETFL);
+        if (flags < 0 || (flags & O_ACCMODE) != O_RDONLY || fcntl(fd, F_GETPATH, path) != 0) continue;
+        NSString *name = @(path).lastPathComponent;
+        if (!name || !isCopyName(name) || [_before containsObject:name]) continue;
+        // The same file as the entry of that name in the folder, so not one of that name elsewhere.
+        if (fstat(fd, &mine) != 0 || ![self entry:name stat:&entry] || mine.st_ino != entry.st_ino || mine.st_dev != entry.st_dev) continue;
+        found += 1;
+        own = name;
+        inode = entry.st_ino;
+    }
+    if (found == 1) { _own = own; _ownInode = inode; }
+}
+
+// Empty, or a header that describes the scan asked for and no more bytes than it announces.
+// Reads the header only.
+- (BOOL)file:(NSString *)name size:(off_t)size fits:(CopyExpected)expected {
+    if (size == 0) return YES;
+    if (size < kCopyHeaderBytes) return NO;
+    CopyHeader h;
+    int fd = openat(_folder, name.fileSystemRepresentation, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return NO;
+    ssize_t got = pread(fd, &h, sizeof h, 0);
+    close(fd);
+    return got == sizeof h && h.dataOffset == kCopyHeaderBytes && h.components == 3 && (int)h.bitsPerComponent == expected.bits
+        && fabs(h.dpi - expected.dpi) < 1 && fabs(h.width - expected.width) <= expected.slack
+        && fabs(h.height - expected.height) <= expected.slack && h.bytesPerRow >= h.width * 3ull * expected.bits / 8
+        && size <= kCopyHeaderBytes + (off_t)h.bytesPerRow * h.height;
+}
+
+- (NSDictionary *)removeExpecting:(CopyExpected)expected {
+    [self look];
+    NSString *name = _own;
+    ino_t inode = _ownInode;
+    struct stat s;
+    if (!name && _appeared.count == 1 && [_byDriver containsObject:_appeared.allKeys[0]]) {
+        NSString *only = _appeared.allKeys[0];
+        double until = now() + kCopyCloseSeconds;
+        BOOL held;
+        while ((held = [self driverHolds:only]) && now() < until) usleep(100000);
+        if (!held && [self entry:only stat:&s] && [self file:only size:s.st_size fits:expected]) {
+            name = only;
+            inode = _appeared[only].unsignedLongLongValue;
+        }
+    }
+    BOOL removed = name && [self entry:name stat:&s] && s.st_ino == inode && [self isPlain:&s]
+        && unlinkat(_folder, name.fileSystemRepresentation, 0) == 0;
+    NSUInteger left = 0;
+    for (NSString *other in _own ? @[_own] : _appeared.allKeys) {
+        struct stat still;
+        if ([self entry:other stat:&still]) left += 1;
+    }
+    return @{@"removed": @(removed ? 1 : 0), @"removed_bytes": @(removed ? s.st_size : 0), @"left": @(left)};
+}
+
+@end
+
 // The names of the driver features this bridge switches off (read from the V600's driver).
 static NSArray<NSString *> *offFeatureNames(void) {
     return @[@"VF_UNSHARPMASK", @"VF_DESCREEN", @"VF_BACKLIGHTCORRECTION", @"VF_DUSTREMOVAL", @"VF_COLORRESTORATION"];
@@ -376,6 +572,7 @@ static ICScannerFeature *vendorFeature(ICScannerFunctionalUnit *unit, NSString *
 @property (assign) NSUInteger bandBits;
 @property (assign) BOOL bandBigEndian;
 @property (strong) NSArray *featuresOff, *featuresMissing;
+@property (strong) CopyWatch *copies;             // from the scan request on
 @end
 
 // What arrived, as a coarse histogram of the high byte of every 16th sample on every
@@ -413,6 +610,7 @@ static uint64_t gLevelSamples;
 }
 
 - (void)tick {
+    [self.copies look];
     if (self.finished) return;
     if (gTrace && now() - gTraceLast >= kHeartbeatSeconds)
         // Nothing has happened for a while: says where the driver went quiet.
@@ -488,6 +686,19 @@ static uint64_t gLevelSamples;
     static BOOL done = NO;
     if (done) return;
     done = YES;
+    if (self.copies) {
+        // After the session closed, so the driver is done with the file. The size is the one that arrived,
+        // or, before any row did, the one asked for (drivers round it a little).
+        double width = ([self.region[2] doubleValue] - [self.region[0] doubleValue]) * self.dpi;
+        double height = ([self.region[3] doubleValue] - [self.region[1] doubleValue]) * self.dpi;
+        CopyExpected expected = {self.width ?: width, self.height ?: height, self.width ? 0 : 8 + 0.02 * MAX(width, height),
+                                 self.dpi, self.bitDepth};
+        NSDictionary *copy = [self.copies removeExpecting:expected];
+        trace(@"scan_copy", copy);
+        NSMutableDictionary *answer = [(self.pendingError ?: self.pendingResult) mutableCopy];
+        answer[@"scan_copy"] = copy;
+        if (self.pendingError) self.pendingError = answer; else self.pendingResult = answer;
+    }
     NSMutableDictionary *end = [@{@"ok": self.pendingError ? @NO : @YES, @"seconds": [self elapsed]} mutableCopy];
     if (self.pendingError) {
         end[@"code"] = self.pendingError[@"code"] ?: @"";
@@ -921,6 +1132,7 @@ static ICScannerFeature *vendorFeature(ICScannerFunctionalUnit *unit, NSString *
     self.scanAsked = now();
     memset(gLevels, 0, sizeof gLevels);
     gLevelSamples = 0;
+    self.copies = [[CopyWatch alloc] initWithFolder:NSTemporaryDirectory() driver:self.scanner.modulePath];
     [self.scanner requestScan];
 }
 
@@ -988,6 +1200,7 @@ static NSDictionary *levelSummary(void) {
 }
 
 - (void)scannerDevice:(ICScannerDevice *)scanner didScanToBandData:(ICScannerBandData *)data {
+    [self.copies lookAtOwnFiles];
     if (self.finished || !self.output) return;
     NSUInteger width = data.fullImageWidth, height = data.fullImageHeight;
     NSUInteger components = data.numComponents, bits = data.bitsPerComponent;

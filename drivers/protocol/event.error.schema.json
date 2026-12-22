@@ -33,6 +33,31 @@
     "driver_error_text": {
       "type": "string",
       "description": "the error's own text"
+    },
+    "scan_copy": {
+      "type": "object",
+      "description": "the copy of the scan that Image Capture left in the temporary folder (Mac connector 4 and later)",
+      "required": [
+        "removed",
+        "removed_bytes",
+        "left"
+      ],
+      "properties": {
+        "removed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "removed_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "left": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "files that appeared during the scan and may be its copy, left because the connector could not prove it"
+        }
+      }
     }
   }
 }

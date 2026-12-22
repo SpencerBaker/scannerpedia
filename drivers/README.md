@@ -12,6 +12,7 @@ JSON lines back. It runs on macOS 11 or later, Apple silicon or Intel.
 |---|---|
 | `connectors/mac/ica_bridge.m` | the connector, one Objective-C file |
 | `connectors/mac/build.sh` | builds it into `connectors/mac/build/ica_bridge` |
+| `connectors/mac/copies_test.m` | tests which file the connector deletes after a scan and which it must not (run by `tests/test_mac_connector.py`) |
 | `PROTOCOL.md` | how to start the connector and talk to it: every request, reply and error, timeouts, cancelling, where the picture goes and in what format, and its limits |
 | `protocol/` | a JSON Schema for every request and reply, examples captured from an Epson Perfection V600, and `check_examples.py`, which checks the examples against the schemas (Python's standard library only) |
 | `examples/scan_example.py` | a program written from `PROTOCOL.md` alone (Python's standard library only) that starts the connector, lists the scanners, prints one scanner's capabilities and scans to a PNG file |
@@ -53,6 +54,9 @@ and "What has been run".
 
 The connector's version is in its trace (`bridge_version` on the `start` line).
 
+- **4** (2026-12-21): deletes the copy of each scan that Image Capture leaves in the user's temporary folder, and
+  says so in a new `scan_copy` field of the `scan` reply and of an `error` after a scan was asked for. Requests and
+  all other fields are as in version 3. See "The copy Image Capture leaves" in `PROTOCOL.md`.
 - **3** (2026-12-21):
   - A `unit` request field for `capabilities` and `scan`: `"film"`, the default, or `"flatbed"`. A request
     without it is answered exactly as by version 2. Any other value is refused before the scanner is touched.

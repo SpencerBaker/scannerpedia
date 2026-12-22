@@ -1,0 +1,13 @@
+{
+ "schema": "event.error.schema.json",
+ "note": "scan_copy says what was removed and what was left, always both.",
+ "message": {
+  "event": "error",
+  "message": "Scan cancelled.",
+  "code": "cancelled",
+  "scan_copy": {
+   "removed": 1,
+   "removed_bytes": 270112
+  }
+ }
+}

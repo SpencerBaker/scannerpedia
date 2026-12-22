@@ -11,7 +11,7 @@ code.
 | Program | `connectors/mac/build/ica_bridge`, built from `ica_bridge.m` by `build.sh` |
 | Driver it drives | the scanner's Image Capture (ICA) driver, through Apple's ImageCaptureCore |
 | Needs | macOS 11 or later, the maker's Image Capture driver |
-| Version | 3 (see "Changes" in `README.md`) |
+| Version | 4 (see "Changes" in `README.md`) |
 
 A Windows connector, which drives the makers' TWAIN drivers, is coming. Nothing in this repository uses TWAIN yet.
 
@@ -209,6 +209,7 @@ of its 92 seconds.
 | `driver_error_code` | integer, optional | the error the scanner's driver raised, as ImageCaptureCore numbers it (for example -9933) |
 | `driver_error_domain` | string, optional | its error domain, for example `com.apple.ImageCaptureCore` |
 | `driver_error_text` | string, optional | its own text |
+| `scan_copy` | object, optional | on an error after a scan was asked for: see "The copy Image Capture leaves" |
 
 The three `driver_error_` fields come together, on an error that ends a scan after the driver raised an error of
 its own during it (the first one it raised), and on "The scanner reported an error". A scan can end with no rows
@@ -320,6 +321,7 @@ and document types 72 to 77; the rest is the same (`protocol/examples/mac-v600-c
 | `output_inverted` | boolean | false |
 | `positive_transparency` | boolean | true when the positive transparency unit scanned |
 | `transfer_info` | object | `bridge`, `bands`, `max_rows_per_band`, `seconds`, `seconds_to_first_band`, `driver`, `unit`, `bits_per_component`, `big_endian`, `color_profile`, `features_off`, `features_not_off`, `levels_p99` |
+| `scan_copy` | object | see "The copy Image Capture leaves" (version 4 and later) |
 
 A 16-bit flatbed scan of a 1 inch square on the V600 (path replaced):
 
@@ -333,7 +335,8 @@ A 16-bit flatbed scan of a 1 inch square on the V600 (path replaced):
  "seconds_to_first_band": 7.89, "driver": "5.8.23", "unit": "flatbed", "bits_per_component": 16,
  "big_endian": false, "color_profile": "", "features_off": ["VF_UNSHARPMASK", "VF_DESCREEN",
  "VF_BACKLIGHTCORRECTION", "VF_DUSTREMOVAL", "VF_COLORRESTORATION"], "features_not_off": [],
- "levels_p99": [245, 248, 248]}}}
+ "levels_p99": [245, 248, 248]},
+ "scan_copy": {"removed": 1, "removed_bytes": 540112, "left": 0}}}
 ```
 
 ## Picture data
@@ -356,6 +359,51 @@ The connector writes the picture to a file; it never sends pixels on standard ou
   backlight correction, dust removal, colour restoration); `transfer_info.features_off` and `features_not_off`
   say which it found.
 - Orientation is the driver's.
+
+## The copy Image Capture leaves
+
+Image Capture writes every scan to a file of its own as well, even when a program asks for the picture in memory,
+as this connector does. The file is a complete copy of the picture, in the user's temporary folder
+(`getconf DARWIN_USER_TEMP_DIR`), named with a UUID and `.ica`: 112 bytes of header, then the pixels. The scanner's
+driver writes it, under a name ImageCaptureCore makes up inside the connector. ImageCaptureCore does not delete it
+afterwards, and offers no setting to prevent it and no way to ask for its name. A 35 mm frame at 3,200 DPI and 16
+bits leaves 86 MB.
+
+From version 4 the connector deletes that file once the scan has ended and the driver session is closed: after a
+complete scan, a driver error, a cancel, or when the program that started it goes away. It deletes one file at
+most, and only a file it can prove is this scan's copy: a plain file of this user, directly in that folder, that
+was not there before the scan, and
+
+- the connector itself had it open while rows arrived (ImageCaptureCore reads the rows back from it), or
+- when no rows arrived that way: it is the only such file that appeared during the scan, this scanner's own driver
+  was seen holding it open and has closed it since, and it is empty or its header and size fit the scan.
+
+If another program scans at the same time and there is any doubt which file is whose, the connector deletes neither.
+It says what it did in `scan_copy`, in the `scan` reply and in any `error` after a scan was asked for:
+
+| Field | Type | Notes |
+|---|---|---|
+| `removed` | integer | 1 when the copy was deleted, otherwise 0 |
+| `removed_bytes` | integer | its size, header included |
+| `left` | integer | files that appeared during the scan and may be its copy, left because the connector could not prove it. Not 0: tell the person, or note it in a log. |
+
+An error before a scan was asked for (a refused area, a missing scanner) has no `scan_copy`.
+
+<!-- schema: event.error.schema.json -->
+```json
+{"event": "error", "message": "Scan cancelled.", "code": "cancelled",
+ "scan_copy": {"removed": 1, "removed_bytes": 270112, "left": 0}}
+```
+
+What remains:
+
+- **A connector that is ended from outside during a scan** (SIGTERM, SIGKILL) cannot delete anything, and the
+  driver still finishes the scan and writes the whole picture. Use `cancel_file` and wait for the last line; end
+  the process only when that fails.
+- **Versions 1 to 3 leave a copy of every scan.** A program that uses one should move to version 4. Do not delete
+  `*.ica` files by pattern: another program's scan may be among them, or be in progress.
+- A driver that cannot write Apple's raw format is asked for a TIFF file instead. That was read from the framework,
+  not seen: the connector does not look for such a file.
 
 ## Resolution and area
 
@@ -407,7 +455,7 @@ stops growing at 4 MB. Its `start` line carries `bridge_version`. Its events: `s
 `ready`, `select_unit`, `reopen_session`, `no_film_unit`, `no_flatbed`, `unit_selected`, `unit`, `assumption`,
 `set`, `resolution_not_listed`, `scan_requested`, `status`, `band`, `scan_complete`, `device_error`,
 `device_gone`, `cancel`, `fail`, `close_session`, `session_closed`, `close_session_timeout`, `waiting`,
-`trace_truncated` and `end`.
+`scan_copy`, `trace_truncated` and `end`.
 
 ## Limits
 
@@ -457,6 +505,20 @@ On 2026-12-21, on an Epson Perfection V600 attached to a Mac (Apple silicon, mac
   - Version 3, `"unit": "flatbed"`: a 1 inch square at 300 DPI, 8 bits, 300 x 300 pixels, 270,000 bytes.
 
   These runs check that a scan completes. They do not judge how the picture looks.
+- Version 4, the same day, on the same scanner and Mac, with every `.ica` file in the temporary folder listed before
+  and after. After each of these runs the folder held no copy of the scan, and a made-up `.ica` file put there before
+  the first five was still there:
+  - Complete scans of a 1 inch square at 300 DPI: flatbed at 8 and 16 bits, film at 8 bits. Compared with version 3,
+    the 8-bit scans gave the same events, fields and trace steps, plus `scan_copy`.
+  - A film scan at 3,200 DPI and 16 bits, cancelled while rows arrived.
+  - Scans cancelled before any row. On the flatbed, ImageCaptureCore deleted the file itself (`removed` 0, `left`
+    0). On film the driver finished the scan and left the whole picture, and the connector deleted it.
+  - A flatbed scan during which another `.ica` file appeared: the scan's copy was deleted, the other file was not.
+  - A failure the connector itself raised in the middle of a scan (a build changed to refuse the first rows).
+
+  Ended with SIGTERM in the middle of a scan, versions 3 and 4 both left a complete copy. A scan that the driver
+  itself ends with an error was not run with version 4 (`tests/test_mac_connector.py` covers the file it leaves, with
+  made-up files).
 - The refusals (no request, unreadable request, unknown command, `ice: true`), an unknown scanner
   (`not_answering`), a cancel file present from the start (`cancelled`), an area over 115 megapixels and an empty
   area (`scan_area`) answered as this page says.
