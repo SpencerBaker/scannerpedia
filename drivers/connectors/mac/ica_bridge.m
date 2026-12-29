@@ -43,10 +43,11 @@
 #include <fcntl.h>
 #include <libproc.h>
 
-#define BRIDGE_VERSION "5"                        // 2: the command trace (trace_path), 2026-11-26
+#define BRIDGE_VERSION "6"                        // 2: the command trace (trace_path), 2026-11-26
                                                   // 3: the unit field and the driver error fields, 2026-12-21
                                                   // 4: removes the copy of the scan Image Capture leaves behind, 2026-12-21
                                                   // 5: does so too when the program that started it is gone, 2026-12-21
+                                                  // 6: finds a scanner its driver renamed on first opening, 2026-12-29
 
 static const double kMaxPixels = 115e6;          // the largest scan taken in one piece
 static const double kDpiTolerance = 0.1;          // a resolution the driver changed by more is a change
@@ -315,6 +316,32 @@ static NSString *moduleVersion(ICDevice *device) {
         if (version.length) return version;
     }
     return device.moduleVersion ?: @"";
+}
+
+// A scanner is first listed by its USB name (GT-X970), and the maker's driver can rename it when it first opens it
+// (EPSON GT-X970), so a caller can ask by a name no longer listed. Two names fit when, case and end spaces aside, they
+// are the same, or one is the other with words in front and the shorter one has 3 characters and a digit (a name
+// without a digit names no model).
+static BOOL namesFit(NSString *a, NSString *b) {
+    NSCharacterSet *spaces = NSCharacterSet.whitespaceCharacterSet;
+    a = [a stringByTrimmingCharactersInSet:spaces].lowercaseString;
+    b = [b stringByTrimmingCharactersInSet:spaces].lowercaseString;
+    if ([a isEqual:b]) return YES;
+    NSString *shorter = a.length < b.length ? a : b, *longer = a.length < b.length ? b : a;
+    return shorter.length >= 3 && [shorter rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet].location != NSNotFound
+        && [longer hasSuffix:[@" " stringByAppendingString:shorter]];
+}
+
+// The index of the ONE listed name that fits the wanted one, or -1 when none or several do: never a guess.
+static NSInteger renamedIndex(id wanted, NSArray *names) {
+    if (![wanted isKindOfClass:NSString.class]) return -1;
+    NSInteger found = -1;
+    for (NSUInteger i = 0; i < names.count; i++) {
+        if (![names[i] isKindOfClass:NSString.class] || !namesFit(wanted, names[i])) continue;
+        if (found >= 0) return -1;
+        found = (NSInteger)i;
+    }
+    return found;
 }
 
 // A device as a caller sees it. Its id is its name, unless another attached scanner has the
@@ -752,6 +779,16 @@ static uint64_t gLevelSamples;
         if ([device.name isEqual:wanted] || [device.UUIDString isEqual:wanted] || [device.persistentIDString isEqual:wanted]) {
             self.scanner = device;
             break;
+        }
+    }
+    // Only against the whole list: a scanner still to come could be a second one that fits.
+    if (!self.scanner && self.enumerated) {
+        NSMutableArray *names = [NSMutableArray array];
+        for (ICScannerDevice *device in self.scanners) [names addObject:orNull(device.name)];
+        NSInteger index = renamedIndex(wanted, names);
+        if (index >= 0) {
+            self.scanner = self.scanners[(NSUInteger)index];
+            trace(@"renamed", @{@"wanted": jsonValue(wanted), @"name": orNull(self.scanner.name)});
         }
     }
     if (!self.scanner) {
@@ -1327,6 +1364,13 @@ int main(int argc, const char *argv[]) {
             while (now() < until) usleep(10000);
             closeTrace(@{@"ok": @YES});
             emit(@{@"event": @"result", @"data": @{}});
+            return 0;
+        }
+        if ([command isEqual:@"name_test"]) {
+            // For tests: which of these names a renamed scanner would be found under. No scanner, no device browser.
+            NSArray *names = [request[@"names"] isKindOfClass:NSArray.class] ? request[@"names"] : @[];
+            closeTrace(@{@"ok": @YES});
+            emit(@{@"event": @"result", @"data": @(renamedIndex(request[@"wanted"], names))});
             return 0;
         }
         if (![@[@"list", @"capabilities", @"scan"] containsObject:command ?: @""]) {

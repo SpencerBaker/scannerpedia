@@ -58,6 +58,8 @@ and "What has been run".
 
 The connector's version is in its trace (`bridge_version` on the `start` line).
 
+- **6** (2026-12-29): finds a scanner its driver renamed on first opening (`GT-X970` to `EPSON GT-X970`), when
+  exactly one listed name fits the one asked for. Requests, replies and errors are as in version 5.
 - **5** (2026-12-21): deletes that copy also when the program that started it goes away while the scanner sends rows
   or status. Version 4 was ended by its next line to that program (SIGPIPE). Requests, replies and errors are as in
   version 4.

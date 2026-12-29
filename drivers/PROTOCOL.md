@@ -11,7 +11,7 @@ code.
 | Program | `connectors/mac/build/ica_bridge`, built from `ica_bridge.m` by `build.sh` |
 | Driver it drives | the scanner's Image Capture (ICA) driver, through Apple's ImageCaptureCore |
 | Needs | macOS 11 or later, the maker's Image Capture driver |
-| Version | 4 (see "Changes" in `README.md`) |
+| Version | 6 (see "Changes" in `README.md`) |
 
 A Windows connector, which drives the makers' TWAIN drivers, is coming. Nothing in this repository uses TWAIN yet.
 
@@ -78,8 +78,8 @@ object can carry them all.
 | `cancel_file` | string, a file path | none | checked ten times a second during the whole run (see "Cancelling") |
 | `trace_path` | string, a file path | none | appends the trace (see "The trace") |
 
-The connector also accepts `"trace_test"`, which is for its own tests: it touches no scanner. It is not part of
-the protocol.
+The connector also accepts `"trace_test"` and `"name_test"`, which are for its own tests: they touch no scanner.
+They are not part of the protocol.
 
 ### `unit`
 
@@ -109,13 +109,20 @@ Opens one scanner and reports what the chosen unit offers.
 
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `device_id` | string | required | an `id` from `list`: a scanner's name, or its persistent id or UUID |
+| `device_id` | string | required | an `id` from `list`: a scanner's name, or its persistent id or UUID. From version 6 also a name its driver has since changed (see below) |
 | `unit` | `"film"` or `"flatbed"` | film | see above |
 
 <!-- schema: request.capabilities.schema.json -->
 ```json
 {"command": "capabilities", "device_id": "EPSON Perfection V600", "unit": "flatbed", "timeout": 90}
 ```
+
+A maker's driver can rename a scanner when it first opens it: one listed as `GT-X970`, the name its USB gives, is
+from then on `EPSON GT-X970`. From version 6 the connector still finds it under the other name. An exact match of
+name, persistent id or UUID always wins. Without one, once the list of scanners is complete, it takes the one listed
+scanner whose name is `device_id` with or without words in front of it, ignoring case and spaces at the ends (the
+shorter name needs at least 3 characters, one of them a digit). When two or more scanners fit, or none, the answer is
+`not_answering`. The reply's `source` shows the name the scanner has now.
 
 `capabilities` changes the driver's state: it opens a session and selects the unit.
 
@@ -455,7 +462,8 @@ and no picture data: the scanners the system sees (name, USB ids, driver path an
 the driver's functional units and everything they report, what was asked and what the driver accepted, every
 driver callback and error with its domain and code, timings, and a coarse summary of the levels that arrived. It
 stops growing at 4 MB. Its `start` line carries `bridge_version`. Its events: `start`, `device_added`,
-`device_removed`, `enumerated`, `browse_timeout`, `devices`, `not_found`, `open_session`, `session_opened`,
+`device_removed`, `enumerated`, `browse_timeout`, `devices`, `renamed` (`wanted` and `name`: `device_id` was found
+under a changed name), `not_found`, `open_session`, `session_opened`,
 `ready`, `select_unit`, `reopen_session`, `no_film_unit`, `no_flatbed`, `unit_selected`, `unit`, `assumption`,
 `set`, `resolution_not_listed`, `scan_requested`, `status`, `band`, `scan_complete`, `device_error`,
 `device_gone`, `cancel`, `fail`, `close_session`, `session_closed`, `close_session_timeout`, `waiting`,
@@ -533,6 +541,9 @@ On 2026-12-21, on an Epson Perfection V600 attached to a Mac (Apple silicon, mac
 - The refusals (no request, unreadable request, unknown command, `ice: true`), an unknown scanner
   (`not_answering`), a cancel file present from the start (`cancelled`), an area over 115 megapixels and an empty
   area (`scan_area`) answered as this page says.
+
+Version 6 (2026-12-29): the matching of a changed name was tested through `name_test` only
+(`tests/test_mac_connector.py`). It was not run with a scanner.
 
 Timeline Negative Scanner scanned film through version 2 on the same scanner and Mac on 2026-12-03, under macOS
 26.4 (ImageCaptureCore 2020.2.2): 300 DPI previews and 3,200 DPI 16-bit frames came back complete.
