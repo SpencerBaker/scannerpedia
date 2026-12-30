@@ -1560,6 +1560,15 @@
             "system": "macOS 27.3.1, Apple silicon",
             "through": "Timeline Negative Scanner 0.20.27",
             "what": "a film scan at 2,400 DPI with infrared dust removal, tried twice"
+          },
+          {
+            "date": "2026-12",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "partly",
+            "source": "a user's report",
+            "system": "macOS 27.3.1, Apple silicon",
+            "through": "Timeline Negative Scanner 0.20.28",
+            "what": "the app's check before infrared dust removal. A colour pass and an infrared pass at 1,200 DPI were made; the next colour pass did not start, because the film lamp was warming up"
           }
         ]
       },
@@ -1580,7 +1589,7 @@
         "Hamrick's VueScan page for this model (film and infrared)",
         "Timeline Negative Scanner's model table",
         "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/",
-        "Two reports from Timeline Negative Scanner users, December 2026"
+        "Reports from two Timeline Negative Scanner users, one on a Mac and one on Windows, December 2026"
       ],
       "usb_ids": [
         "04b8:0119"
