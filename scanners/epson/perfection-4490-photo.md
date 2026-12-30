@@ -20,6 +20,21 @@ mac:
       infrared: no
   our_driver: no
   max_dpi: 4800
+  tested:
+    - result: works
+      what: a film preview of 35 mm colour negatives, and small test scans at 300 to 4,800 DPI in 8 and 16 bits, also through the film unit at 300, 3,200 (16-bit) and 4,800 DPI
+      through: Timeline Negative Scanner 0.20.27
+      driver: ICA Scanner Driver 5.8.23
+      system: macOS 27.3.1, Apple silicon
+      date: 2026-12
+      source: a user's report
+    - result: fails
+      what: a film scan at 2,400 DPI with infrared dust removal, tried twice
+      through: Timeline Negative Scanner 0.20.27
+      driver: ICA Scanner Driver 5.8.23
+      system: macOS 27.3.1, Apple silicon
+      date: 2026-12
+      source: a user's report
 windows:
   route: maker's driver
   interface: TWAIN
@@ -46,7 +61,7 @@ sources:
   - "Hamrick's VueScan page for this model (film and infrared)"
   - "Timeline Negative Scanner's model table"
   - "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/"
-  - "A Timeline Negative Scanner user's report, December 2026"
+  - "Two reports from Timeline Negative Scanner users, December 2026"
 ---
 
 # Epson Perfection 4490 Photo
@@ -56,7 +71,9 @@ film. It has an infrared lamp for removing dust from film. In Japan it is sold a
 
 ## On a Mac
 
-Nobody has reported running this scanner here yet. These steps follow Epson's documents and drivers.
+One user has reported running this scanner on macOS 27.3.1, on an Apple silicon Mac with a USB cable. The film
+preview found 6 frames on 35 mm colour negatives, and small test scans worked. The report holds no finished
+photograph. Otherwise these steps follow Epson's documents and drivers.
 
 1. Get the **ICA Scanner Driver** from Epson's support and downloads page for the Perfection 4490 Photo, and install
    it. It lets the Mac's own Image Capture app, and programs that use it, reach the scanner. Version 5.8.23 of the
@@ -71,12 +88,12 @@ Nobody has reported running this scanner here yet. These steps follow Epson's do
    the lid if it has one. Then scan with Image Capture, choosing the film unit, or with [Timeline Negative
    Scanner](https://timelinescan.com/timeline-negative-scanner/), a free app that finds each frame and turns
    negatives into finished photographs. Quit Image Capture first: only one program can use the scanner at a time.
-6. Dust removal with infrared: Epson's Mac drivers do not offer it to other programs. [Timeline Negative
+6. Dust removal with infrared: Epson's software for this model does accept infrared, at 300, 600, 1,200, 2,400 and
+   4,800 DPI, but Epson's Mac drivers do not offer it to other programs. [Timeline Negative
    Scanner](https://timelinescan.com/timeline-negative-scanner/), a free app, has its own infrared pass that it
-   tries on this model. It runs a check of about four minutes before the first scan with dust removal, and leaves
-   dust removal off if the check fails. Nobody has reported that check here yet. Its makers expect it to fail on the
-   4490, because Epson's software for this model has no infrared settings for it to use. Do not use it on Kodachrome
-   slides or on traditional black-and-white film.
+   tries on this model, after a check of about four minutes. Version 0.20.27 did not get through it on the one 4490
+   reported (see Known problems): turn off **Remove dust with infrared** to scan. Nobody has reported dust removal
+   working here yet. Do not use it on Kodachrome slides or on traditional black-and-white film.
 
 ## On Windows
 
@@ -99,6 +116,11 @@ documents and drivers.
 
 ## Known problems
 
+- **Mac: Timeline Negative Scanner 0.20.27 stops at a film scan with dust removal.** A scan at 2,400 DPI was tried
+  twice. Each time it stopped within about a second, saying the scanner "stopped answering. Check its USB cable and
+  power". The scanner, cable and power were fine. The mistake was the app's: it first asked for 800 DPI, which this
+  scanner does not offer for film, and took the refusal to mean the scanner was gone. Turn off **Remove dust with
+  infrared** to scan. Its makers say this is mended for the version after 0.20.27, but no 4490 has tried it yet.
 - **Windows: Timeline Negative Scanner 0.20.17 stops at every Preview.** With Epson Scan 3.24 on Windows 11, Epson's
   driver did not answer the app's question about Digital ICE. Timeline Negative Scanner 0.20.20 and later go on
   scanning without that answer: the reported Preview, replayed against 0.20.20, passes, but no 4490 has confirmed it

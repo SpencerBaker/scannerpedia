@@ -1541,7 +1541,27 @@
           }
         ],
         "our_driver": false,
-        "route": "maker's driver"
+        "route": "maker's driver",
+        "tested": [
+          {
+            "date": "2026-12",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "works",
+            "source": "a user's report",
+            "system": "macOS 27.3.1, Apple silicon",
+            "through": "Timeline Negative Scanner 0.20.27",
+            "what": "a film preview of 35 mm colour negatives, and small test scans at 300 to 4,800 DPI in 8 and 16 bits, also through the film unit at 300, 3,200 (16-bit) and 4,800 DPI"
+          },
+          {
+            "date": "2026-12",
+            "driver": "ICA Scanner Driver 5.8.23",
+            "result": "fails",
+            "source": "a user's report",
+            "system": "macOS 27.3.1, Apple silicon",
+            "through": "Timeline Negative Scanner 0.20.27",
+            "what": "a film scan at 2,400 DPI with infrared dust removal, tried twice"
+          }
+        ]
       },
       "maker": "Epson",
       "model": "Perfection 4490 Photo",
@@ -1560,7 +1580,7 @@
         "Hamrick's VueScan page for this model (film and infrared)",
         "Timeline Negative Scanner's model table",
         "Timeline Negative Scanner's page on infrared dust removal: https://timelinescan.com/timeline-negative-scanner/digital-ice-mac/",
-        "A Timeline Negative Scanner user's report, December 2026"
+        "Two reports from Timeline Negative Scanner users, December 2026"
       ],
       "usb_ids": [
         "04b8:0119"
